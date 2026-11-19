@@ -1,67 +1,46 @@
 # SocietyCare
 
-SocietyCare is a proposed database-backed system for reporting, assigning, and tracking maintenance issues in a residential society. This repository currently contains the MySQL database script and an ER diagram.
+A simple PHP and MySQL website for reporting and tracking maintenance issues in a residential society.
 
-## Problem statement
+## Submission links
 
-Residents often report problems such as water leaks or broken lights through informal conversations or messages. This makes it difficult to see which issues are still open, who is responsible for a repair, and whether a deadline has passed. SocietyCare keeps reports, assignments, progress, costs, and resident feedback in one database so the committee can follow each issue from report to resolution.
+- [Source repository](https://github.com/sowrov-Cse/SocietyCare)
+- [Live GitHub Pages demo](https://sowrov-cse.github.io/SocietyCare/)
 
-## Proposed features and scope
+The public demo uses fictional records and lets reviewers browse, filter by status, open issue details, and try the report form. GitHub Pages serves static files. Follow the local setup below to sign in, save reports, and use the full PHP and MySQL workflows.
 
-1. **Report and organize issues:** Residents submit a description, location, category, priority, and optional photo. Each issue gets a tracking number.
-2. **Support and discuss reports:** Residents can support existing issues and add comments. The committee can link duplicate reports to the original issue.
-3. **Assign maintenance work:** Committee members assign issues to workers with due dates and record deadline changes or escalations.
-4. **Track progress:** Workers and committee members record updates such as open, assigned, in progress, awaiting verification, and closed.
-5. **Verify repairs:** The resident who reported an issue can accept a completed repair or request that it be reopened.
-6. **Track repair costs:** Workers submit estimates with line items, committee members approve or reject them, and actual expenses are recorded.
+## Files
 
-The SQL script models these features. A web application and its permission and workflow checks are outside the current repository.
+- `index.html` — all HTML page markup and CSS together in one `.html` file. No PHP or JavaScript in this file.
+- `Images/Logo/SocietyCare.svg` and `Images/background.svg` — logo and background used by the pages.
+- `index.php` — reads MySQL data and fills the placeholders in `index.html`.
+- `actions.php` — form handling and MySQL queries in PHP.
+- `db.php` — MySQL connection and a few small helper functions.
+- `SocietyCare.sql` — database tables and demo data.
+- `ER Diagram.pdf` — database diagram.
+- `docs/` — the HTML, CSS, and image assets published to GitHub Pages.
+- `tools/build-pages.php` — rebuilds the public demo from `index.html` and sample data. Run `php tools/build-pages.php` after changing the UI, then commit the regenerated `docs/` files.
 
-## Repository files
+## Set up
 
-| File | Purpose |
-| --- | --- |
-| [SocietyCare.sql](SocietyCare.sql) | Creates the database, 18 tables, constraints, indexes, and demo records. |
-| [ER Diagram.pdf](ER%20Diagram.pdf) | Shows the entity relationships. |
-| [Project proposal template](NSU_CSE311L_Project_Proposal_Template-1.docx) | Course proposal form; its project sections are unfilled. |
+1. Start MySQL 8.0.16 or newer.
+2. Import `SocietyCare.sql` into MySQL. In the MySQL command-line client, run `SOURCE SocietyCare.sql;` from this project folder.
+3. If your MySQL username or password differs, edit the connection values near the top of `db.php`.
+4. Start the PHP server from this folder: `php -S localhost:8000`.
+5. Open `http://localhost:8000/index.php`.
 
-## Requirements
+PHP 8.1 or newer with `pdo_mysql` and `mbstring` is required. With XAMPP on Windows, start MySQL from its Control Panel and run `C:\xampp\php\php.exe -S localhost:8000` if PHP is not on your PATH. The SQL script was written for MySQL 8; XAMPP installations using MariaDB may need a compatible MySQL server.
 
-- MySQL 8.0.16 or newer, with a user allowed to create databases and tables.
-- A new or empty `societycare` database. The script creates the database if needed, but it does not remove existing data. Run it only once against an empty database.
+## Demo sign-ins
 
-## Set up the database
+| Role | Phone | Password |
+| --- | --- | --- |
+| Resident | `01000000001` | `Demo@12345` |
+| Committee | `01000000003` | `Demo@12345` |
+| Worker | `01000000004` | `Demo@12345` |
 
-Open a terminal in this folder and start the MySQL command-line client:
+The supplied SQL creates all 18 tables. The website now uses every table: residents can register, report, support, and discuss issues; committee members can link duplicates, assign workers, extend deadlines, escalate overdue work, and review repair estimates; assigned workers can post progress and submit line-item estimates; reporters can accept or reopen repairs; approved estimates can have actual expenses; and accounts can view and mark notifications as read. The **Administrator** page shows open, unassigned, and overdue work.
 
-```text
-mysql -u root -p
-```
+The optional photo and receipt file paths in the schema are not used by this simple website. Categories, locations, and role assignments come from the SQL seed data rather than being editable in the interface.
 
-Enter your MySQL password, then run these commands at the `mysql>` prompt:
-
-```sql
-SOURCE SocietyCare.sql;
-USE societycare;
-SHOW TABLES;
-SELECT tracking_no, title, priority FROM Issue;
-```
-
-Use your own MySQL username in place of `root` if needed. `SHOW TABLES` should list 18 tables, and the final query should return three demo issues.
-
-## Demo data
-
-The script inserts at least one row into **every table**. Its fictional example is Lakeview Housing Society in Dhanmondi, Dhaka. It includes residents, a committee member, maintenance workers, locations, categories, three related issues, assignments, progress updates, a resolution review, a deadline change, an escalation, comments, notifications, and an approved repair estimate with an expense. Amounts are in Bangladeshi taka (BDT).
-
-The account names and phone numbers are placeholders. Each demo account uses the password `Demo@12345`. Change these credentials before using the database outside a local demo.
-
-## Database design notes
-
-- `Account` and `AccountRole` represent users and their roles: `RESIDENT`, `COMMITTEE`, and `WORKER`.
-- `Issue` references its reporter, location, and category. An issue may also link to another issue as a duplicate.
-- `ProgressUpdate` records status history. The latest update is the issue's current status; `Issue` has no status column.
-- `Assignment`, `DeadlineChange`, and `Escalation` track work and deadlines.
-- `RepairEstimate`, `EstimateLine`, `EstimateDecision`, and `ActualExpense` track proposed and actual costs.
-- `ResolutionReview` records the original reporter's decision on completed work.
-
-The database enforces keys, allowed values, and other row-level checks. Application logic is still needed for workflow rules such as role permissions, valid status transitions, and approval before spending.
+The demo accounts are fictional. Change their passwords before using the site outside a local demo.
