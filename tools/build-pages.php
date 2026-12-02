@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 // Build the GitHub Pages demo from the site's templates and fictional data.
 $root = dirname(__DIR__);
-$source = file_get_contents($root . '/index.html');
-if ($source === false) throw new RuntimeException('Cannot read index.html.');
+$source = file_get_contents($root . '/views.html');
+if ($source === false) throw new RuntimeException('Cannot read views.html.');
 $pattern = '~<template data-name="([^"]+)">(.*?)</template>~s';
 preg_match_all($pattern, $source, $matches, PREG_SET_ORDER);
 $templates = array_column($matches, 2, 1);
@@ -48,7 +48,7 @@ function writePage(string $name, string $title, string $body): void
         'index.php?view=report' => 'report.html', 'index.php?view=notifications' => 'notifications.html',
         'index.php?view=admin' => 'administrator.html', 'index.php?view=register' => 'register.html',
         'index.php?issue=1' => 'issue-1.html', 'index.php?issue=2' => 'issue-2.html',
-        'index.php?issue=3' => 'issue-3.html', 'index.php' => 'index.html',
+        'index.php?issue=3' => 'issue-3.html', 'index.php' => 'community.html',
     ];
     $body = strtr($body, $paths);
     $extraStyles = <<<'CSS'
@@ -68,7 +68,7 @@ CSS;
         '</style>' => $extraStyles . "\n</style>",
         '{{BODY}}' => $body,
     ]);
-    if (preg_match('~\{\{[A-Z_]+\}\}|\bactions\.php\b|\bindex\.php\b~', $html, $match)) {
+    if (preg_match('~\{\{[A-Z_]+\}\}|\.php\b~i', $html, $match)) {
         throw new RuntimeException($name . ' contains an unresolved application reference: ' . $match[0]);
     }
     $html = preg_replace('~\h+$~m', '', str_replace("\r\n", "\n", $html));
@@ -77,9 +77,8 @@ CSS;
 
 function application(string $active, string $content): string
 {
-    $banner = '<aside class="demo-banner"><p><strong>Public UI demo</strong> · Sample data. '
-        . 'Updates are available in the PHP app. '
-        . '<a href="https://github.com/sowrov-Cse/SocietyCare#readme">Source and setup</a></p></aside>';
+    $banner = '<aside class="demo-banner"><p><strong>Public preview</strong> · Fictional records. '
+        . '<a href="index.html">Choose a demo role</a></p></aside>';
     $body = render('app', [
         'NAV_OVERVIEW' => $active === 'home' ? 'active' : '',
         'NAV_ALL' => $active === 'all' ? 'active' : '',
@@ -88,17 +87,17 @@ function application(string $active, string $content): string
         'REPORT_LINK' => render('report_link', ['NAV_REPORT' => $active === 'report' ? 'active' : '']),
         'ADMIN_LINK' => render('admin_link', ['NAV_ADMIN' => $active === 'admin' ? 'active' : '']),
         'NAV_NOTIFICATIONS' => $active === 'notifications' ? 'active' : '',
-        'UNREAD_COUNT' => '(1)', 'USER_NAME' => 'Demo account', 'ROLE' => 'Resident / Committee',
+        'UNREAD_COUNT' => '(1)', 'USER_NAME' => 'Demo workspace',
+        'ROLE' => $active === 'worker' ? 'Maintenance worker' : ($active === 'admin' ? 'Committee' : 'Resident'),
         'CSRF' => '', 'FLASH' => '', 'CONTENT' => $content,
     ]);
     $body = preg_replace('~<form method="post" action="actions.php">.*?</form>~s',
-        '<a class="signout" href="sign-in.html">Sign-in preview</a>', $body, 1);
+        '<a class="signout" href="index.html">Choose another role</a>', $body, 1);
     return str_replace('<main class="main"', $banner . '<main class="main"', $body);
 }
 
 @mkdir($root . '/docs/Images/Logo', 0777, true);
 copy($root . '/Images/Logo/SocietyCare.svg', $root . '/docs/Images/Logo/SocietyCare.svg');
-copy($root . '/Images/background.svg', $root . '/docs/Images/background.svg');
 file_put_contents($root . '/docs/.nojekyll', '');
 
 // The public demo never reads a database, local accounts, or session state.
@@ -129,7 +128,7 @@ $statusNav = [
     'resolved.html' => 'Resolved', 'duplicates.html' => 'Duplicates',
 ];
 $lists = [
-    ['index.html', 'home', 'Community dashboard', 'Recent issues', $rows, 'issues.html'],
+    ['community.html', 'home', 'Community dashboard', 'Recent issues', $rows, 'issues.html'],
     ['issues.html', 'all', 'All issues', 'All reports', $rows, 'issues.html'],
     ['in-progress.html', 'all', 'Issues in progress', 'In progress', [$rows[2]], 'in-progress.html'],
     ['resolved.html', 'all', 'Resolved issues', 'Resolved reports', [$rows[1]], 'resolved.html'],
@@ -221,14 +220,38 @@ writePage('administrator.html', 'Administrator', application('admin', render('ad
     'OPEN_COUNT' => 1, 'UNASSIGNED_COUNT' => 0, 'OVERDUE_COUNT' => 1, 'WORKER_COUNT' => 2, 'ADMIN_ROWS' => $adminRow,
 ])));
 
+$maintenance = <<<'HTML'
+<header class="page-heading">
+  <div><h1>My maintenance assignments</h1><p>Assignments for demo worker Rafiq Hasan.</p></div>
+</header>
+<section class="stat-grid" aria-label="Assignment summary">
+  <article class="stat-card"><span>Total assignments</span><strong>1</strong></article>
+  <article class="stat-card"><span>In progress</span><strong>1</strong></article>
+</section>
+<section class="panel" aria-labelledby="assignments-title">
+  <h2 id="assignments-title">Current assignments</h2>
+  <div class="issue-list">
+    <a class="issue" href="issue-2.html">
+      <span class="issue-body">
+        <b>Entrance light is out</b>
+        <small>SC-2026-002 · Block B · Due 08 Nov 2026</small>
+        <small><span class="priority high">High priority</span></small>
+      </span>
+      <span class="status progress">In progress</span>
+    </a>
+  </div>
+</section>
+HTML;
+writePage('maintenance.html', 'Maintenance assignments', application('worker', $maintenance));
+
 foreach (['login' => 'sign-in.html', 'register' => 'register.html'] as $template => $filename) {
     $title = $template === 'login' ? 'Sign-in preview' : 'Registration preview';
     $form = render($template, ['CSRF' => '']);
     $form = preg_replace('~<details class="demo">.*?</details>~s', '', $form);
-    $links = '<div class="preview-links"><a class="btn" href="index.html">Open demo dashboard</a>'
+    $links = '<div class="preview-links"><a class="btn" href="index.html">Choose a demo role</a>'
         . '<a href="' . ($template === 'login' ? 'register.html">Registration preview' : 'sign-in.html">Sign-in preview') . '</a></div>';
     $form = preg_replace('~</form>\s*<p>.*?</p>~s', '</form>' . $links, $form);
-    $callout = render('flash', ['ERROR' => '', 'MESSAGE' => 'Public preview. Authentication runs in the local PHP app.']);
+    $callout = render('flash', ['ERROR' => '', 'MESSAGE' => 'Public preview. Account forms are disabled here.']);
     writePage($filename, $title, render('guest', ['FLASH' => $callout, 'FORM' => readOnlyForms($form)]));
 }
 

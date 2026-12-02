@@ -177,23 +177,17 @@ function statusLabel($status) {
 <body>
 
 <div class="app-shell">
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="resident-menu">
 
-        <a class="brand" href="resident_dashboard.php">
-            <span class="brand-accent">Society</span>Care
-        </a>
+        <a class="brand" href="resident_dashboard.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
 
         <div class="workspace-label">RESIDENT WORKSPACE</div>
 
-        <nav class="nav">
-            <button class="nav-link active">⌂ &nbsp; Overview</button>
-            <button class="nav-link" onclick="location.href='#myIssues'">
-                ▤ &nbsp; My complaints
-            </button>
-            <button class="nav-link" onclick="location.href='#report'">
-                ＋ &nbsp; Report an issue
-            </button>
+        <nav class="nav" aria-label="Resident navigation">
+            <a class="nav-link active" href="#report">Report an issue</a>
+            <a class="nav-link" href="#myIssues">My complaints</a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -206,44 +200,23 @@ function statusLabel($status) {
                     <strong><?= $userName ?></strong>
                     <span>Resident</span>
                 </div>
-
-                <a class="more" href="logout.php"
-                   title="Log out">↪</a>
             </div>
         </div>
 
     </aside>
 
-    <main class="main">
+    <main class="main" id="main-content" tabindex="-1">
 
         <header class="topbar">
-            <div class="search-wrap">
-                <span>⌕</span>
-                <input type="search"
-                       placeholder="Search my complaints..."
-                       id="issueSearch">
-            </div>
+            <button class="mobile-menu" type="button" data-menu-toggle aria-controls="resident-menu" aria-expanded="false">Menu</button>
+            <strong>Resident workspace</strong>
+            <div class="top-actions"><a href="logout.php">Log out</a></div>
         </header>
 
         <section class="page-content">
 
             <div class="page-heading">
-                <div>
-                    <div class="eyebrow">
-                        RESIDENT WORKSPACE
-                        <span class="live-dot"></span>
-                    </div>
-
-                    <h1>Welcome, <?= $userName ?></h1>
-
-                    <p>Track your community complaints and updates.</p>
-                </div>
-
-                <div class="heading-actions">
-                    <a href="#report" class="btn btn-primary">
-                        + Report an issue
-                    </a>
-                </div>
+                <div><h1>Report an issue</h1><p>Describe the problem so the committee can take action.</p></div>
             </div>
 
             <!-- Statistics -->
@@ -288,95 +261,91 @@ function statusLabel($status) {
 
             </div>
 
-<!-- REPORT AN ISSUE FORM -->
+            <section class="panel report-panel" id="report" aria-label="Report form">
 
-<article class="panel report-panel" id="report">
+                <form class="report-form" id="reportIssueForm">
 
-    <div class="panel-heading">
-        <div>
-            <h2>Report a Community Issue</h2>
-            <p>Describe the problem so the committee can take action.</p>
-        </div>
-    </div>
+                    <fieldset>
+                        <legend>Issue details</legend>
+                        <div class="form-group">
+                            <label for="issueTitle">Issue title</label>
+                            <input
+                                type="text"
+                                id="issueTitle"
+                                name="title"
+                                maxlength="160"
+                                placeholder="e.g. Water leakage in bathroom"
+                                required
+                            >
+                        </div>
 
-    <form class="report-form" id="reportIssueForm">
+                        <div class="form-group">
+                            <label for="issueDescription">Description</label>
+                            <textarea
+                                id="issueDescription"
+                                name="description"
+                                rows="4"
+                                placeholder="Describe the issue in detail..."
+                                required
+                            ></textarea>
+                        </div>
 
-        <div class="form-group">
-            <label for="issueTitle">Issue Title</label>
-            <input
-                type="text"
-                id="issueTitle"
-                name="title"
-                maxlength="160"
-                placeholder="e.g. Water leakage in bathroom"
-                required
-            >
-        </div>
+                        <div class="report-form-details">
+                            <div class="form-group">
+                                <label for="issueCategory">Category</label>
+                                <select id="issueCategory" name="category_id" required>
+                                    <option value="">Select category</option>
 
-        <div class="form-group">
-            <label for="issueDescription">Description</label>
-            <textarea
-                id="issueDescription"
-                name="description"
-                rows="4"
-                placeholder="Describe the issue in detail..."
-                required
-            ></textarea>
-        </div>
+                                    <?php while ($category = $categories->fetch_assoc()): ?>
+                                        <option value="<?= (int)$category['category_id'] ?>">
+                                            <?= e($category['category_name']) ?>
+                                        </option>
+                                    <?php endwhile; ?>
 
-        <div class="report-form-details">
-            <div class="form-group">
-                <label for="issueCategory">Category</label>
-                <select id="issueCategory" name="category_id" required>
-                    <option value="">Select category</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="issuePriority">Priority</label>
+                                <select id="issuePriority" name="priority" required>
+                                    <option value="LOW">Low</option>
+                                    <option value="MEDIUM" selected>Medium</option>
+                                    <option value="HIGH">High</option>
+                                    <option value="URGENT">Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
 
-                    <?php while ($category = $categories->fetch_assoc()): ?>
-                        <option value="<?= (int)$category['category_id'] ?>">
-                            <?= e($category['category_name']) ?>
-                        </option>
-                    <?php endwhile; ?>
+                    <fieldset>
+                        <legend>Location</legend>
+                        <div class="form-group">
+                            <label for="issueLocation">Block and road</label>
+                            <select id="issueLocation" name="location_id" required>
+                                <option value="">Select location</option>
 
-                </select>
-            </div>
+                                <?php while ($location = $locations->fetch_assoc()): ?>
+                                    <option value="<?= (int)$location['location_id'] ?>">
+                                        <?= e($location['block_name']) ?>
+                                        -
+                                        <?= e($location['road_name']) ?>
+                                    </option>
+                                <?php endwhile; ?>
 
-            <div class="form-group">
-                <label for="issueLocation">Location</label>
-                <select id="issueLocation" name="location_id" required>
-                    <option value="">Select location</option>
+                            </select>
+                        </div>
+                    </fieldset>
 
-                    <?php while ($location = $locations->fetch_assoc()): ?>
-                        <option value="<?= (int)$location['location_id'] ?>">
-                            <?= e($location['block_name']) ?>
-                            -
-                            <?= e($location['road_name']) ?>
-                        </option>
-                    <?php endwhile; ?>
+                    <div class="report-form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitIssueBtn">
+                            Submit report
+                        </button>
 
-                </select>
-            </div>
+                        <p id="issueFormMessage" class="form-message" role="status"></p>
+                    </div>
 
-            <div class="form-group">
-                <label for="issuePriority">Priority</label>
-                <select id="issuePriority" name="priority" required>
-                    <option value="LOW">Low</option>
-                    <option value="MEDIUM" selected>Medium</option>
-                    <option value="HIGH">High</option>
-                    <option value="URGENT">Urgent</option>
-                </select>
-            </div>
-        </div>
+                </form>
 
-        <div class="report-form-actions">
-            <button type="submit" class="btn btn-primary" id="submitIssueBtn">
-                Submit Complaint →
-            </button>
-
-            <p id="issueFormMessage" role="status"></p>
-        </div>
-
-    </form>
-
-</article>
+            </section>
 
             <!-- My Complaints -->
 
@@ -384,12 +353,16 @@ function statusLabel($status) {
 
                 <div class="panel-heading">
                     <div>
-                        <h2>My complaints</h2>
+                        <h2 id="complaints-heading">My complaints</h2>
                         <p>All complaints submitted by you</p>
+                    </div>
+                    <div class="search-wrap">
+                        <label for="issueSearch">Search my complaints</label>
+                        <input id="issueSearch" type="search" placeholder="Title, tracking number, or location">
                     </div>
                 </div>
 
-                <div class="table-scroll">
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="complaints-heading">
 
                     <table>
                         <thead>
@@ -408,7 +381,7 @@ function statusLabel($status) {
 
                             <?php while ($issue = $issues->fetch_assoc()): ?>
 
-                                <tr>
+                                <tr data-complaint>
                                     <td>
                                         <div class="issue-title">
                                             <div>
@@ -438,7 +411,7 @@ function statusLabel($status) {
                                     </td>
 
                                     <td>
-                                        <span class="status">
+                                        <span class="status <?= e($issue["status_code"]) ?>">
                                             <?= e(statusLabel($issue["status_code"])) ?>
                                         </span>
                                     </td>
@@ -460,6 +433,7 @@ function statusLabel($status) {
 
                         <?php endif; ?>
 
+                            <tr id="noMatches" hidden><td colspan="5">No complaints match your search.</td></tr>
                         </tbody>
                     </table>
 
@@ -469,7 +443,6 @@ function statusLabel($status) {
 
             <footer class="footer">
                 <span>© 2026 SocietyCare</span>
-                <span>Community, connected.</span>
             </footer>
 
         </section>
@@ -478,15 +451,13 @@ function statusLabel($status) {
 
 </div>
 
+<script src="navigation.js" defer></script>
 <script>
 document.getElementById('issueSearch').addEventListener('input', function() {
-    const query = this.value.toLowerCase();
-
-    document.querySelectorAll('#issueRows tr').forEach(row => {
-        row.style.display = row.textContent.toLowerCase().includes(query)
-            ? ''
-            : 'none';
-    });
+    const query = this.value.trim().toLowerCase();
+    const rows = Array.from(document.querySelectorAll('[data-complaint]'));
+    rows.forEach(row => { row.hidden = !row.textContent.toLowerCase().includes(query); });
+    document.getElementById('noMatches').hidden = !rows.length || rows.some(row => !row.hidden);
 });
 
 // Submit a resident complaint to submit_issue.php
@@ -510,18 +481,19 @@ if (reportForm) {
         };
 
         message.textContent = '';
-        message.style.color = '';
+        message.classList.remove('error');
 
         if (!payload.title || !payload.description ||
             !payload.category_id || !payload.location_id) {
             message.textContent = 'Please complete all required fields.';
-            message.style.color = '#ef4444';
+            message.classList.add('error');
             return;
         }
 
         submitButton.disabled = true;
         submitButton.textContent = 'Submitting...';
 
+        let submitted = false;
         try {
             const response = await fetch('submit_issue.php', {
                 method: 'POST',
@@ -539,14 +511,14 @@ if (reportForm) {
 
             if (!response.ok || !result.success) {
                 message.textContent = result.message || 'Complaint submission failed.';
-                message.style.color = '#ef4444';
+                message.classList.add('error');
                 return;
             }
 
             message.textContent =
                 'Complaint submitted successfully! Tracking ID: ' + result.tracking_no;
-            message.style.color = '#22c55e';
 
+            submitted = true;
             reportForm.reset();
 
             setTimeout(() => {
@@ -556,11 +528,13 @@ if (reportForm) {
         } catch (error) {
             console.error('Complaint submission error:', error);
             message.textContent = error.message || 'Unable to connect to the server.';
-            message.style.color = '#ef4444';
+            message.classList.add('error');
 
         } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = originalButtonText;
+            if (!submitted) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
         }
     });
 }

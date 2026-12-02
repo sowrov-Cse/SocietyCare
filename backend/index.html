@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SocietyCare — Community Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="auth-screen" id="authScreen">
+    <aside class="auth-visual" aria-label="About SocietyCare">
+        <div class="auth-brand"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</div>
+        <div class="auth-message">
+            <p class="eyebrow">Lakeview Housing Society</p>
+            <p class="auth-display">Community maintenance</p>
+            <p>Report issues, follow repairs, and see what happens next in your community.</p>
+        </div>
+    </aside>
+
+    <!-- RIGHT AUTHENTICATION SECTION -->
+
+    <div class="auth-side">
+
+        <div class="auth-mobile-brand">
+            <span class="logo-mark" aria-hidden="true"></span>SocietyCare
+        </div>
+
+        <div class="auth-card">
+            <noscript><p>Enable JavaScript to sign in or create an account.</p></noscript>
+
+            <!-- AUTH TABS -->
+
+            <div class="auth-tabs">
+
+                <button
+                    class="auth-tab active"
+                    id="loginTab" aria-controls="loginPanel" aria-pressed="true"
+                    type="button">
+                    Log in
+                </button>
+
+                <button
+                    class="auth-tab"
+                    id="signupTab" aria-controls="signupPanel" aria-pressed="false"
+                    type="button">
+                    Create account
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN PANEL -->
+
+            <div id="loginPanel">
+
+                <div class="auth-heading">
+
+
+                    <h1>Sign in to SocietyCare</h1>
+
+                    <p>
+                        Enter your phone number and password
+                        to access your community workspace.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm" class="auth-form" method="post" action="login.php">
+                    <p class="form-message" data-form-message role="status"></p>
+
+                    <label>
+                        Phone number
+
+                        <input
+                            name="identity" autocomplete="username"
+                            type="tel"
+                            required
+                            placeholder="Enter your phone number">
+                    </label>
+
+
+                    <div>
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrap">
+
+                            <input
+                                name="password"
+                                id="loginPassword" autocomplete="current-password"
+                                type="password"
+                                required
+                                placeholder="Enter your password">
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                aria-controls="loginPassword" data-target="loginPassword">
+                                Show
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <div class="auth-options">
+
+                        <label class="remember">
+                            <input type="checkbox" checked>
+                            Remember me
+                        </label>
+
+                        <button
+                            type="button"
+                            class="auth-link"
+                            id="forgotPassword">
+                            Forgot password?
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary auth-submit"
+                        type="submit">
+
+                        Log in
+
+                    </button>
+
+                </form>
+
+                <div class="demo-note" aria-label="Demo accounts">
+                    <span>DEMO LOGIN</span>
+                    <p>Choose a role to sign in with the sample database accounts. Password: Demo@12345</p>
+                    <div class="demo-roles">
+                        <button type="button" data-demo-phone="01000000001">Resident</button>
+                        <button type="button" data-demo-phone="01000000003">Committee Admin</button>
+                        <button type="button" data-demo-phone="01000000005">Maintenance Worker</button>
+                    </div>
+                </div>
+
+
+                <p class="auth-switch">
+                    New to SocietyCare?
+
+                    <button
+                        type="button"
+                        class="auth-link"
+                        id="goSignup">
+                        Create an account
+                    </button>
+                </p>
+
+            </div>
+
+
+            <!-- REGISTRATION PANEL -->
+
+            <div id="signupPanel" hidden>
+
+                <div class="auth-heading">
+
+
+                    <h1>Create your account</h1>
+
+                    <p>
+                        Register as a resident to access
+                        your SocietyCare community portal.
+                    </p>
+
+                </div>
+
+
+                <form id="signupForm" class="auth-form" method="post" action="register.php">
+                    <p class="form-message" data-form-message role="status"></p>
+
+                    <label>
+                        Full name
+
+                        <input
+                            name="name" autocomplete="name"
+                            required
+                            maxlength="100"
+                            placeholder="Your full name">
+                    </label>
+
+
+                    <div class="form-row">
+
+                        <label>
+                            Phone number
+
+                            <input
+                                name="phone" autocomplete="tel"
+                                type="tel"
+                                required
+                                placeholder="01XXXXXXXXX">
+                        </label>
+
+                        <label>
+                            House / flat
+
+                            <input
+                                name="flat"
+                                required
+                                placeholder="e.g. A-302">
+                        </label>
+
+                    </div>
+
+
+                    <div>
+                        <label for="signupPassword">Create password</label>
+                        <div class="password-wrap">
+
+                            <input
+                                name="password"
+                                id="signupPassword" autocomplete="new-password"
+                                type="password"
+                                minlength="6"
+                                required
+                                placeholder="At least 6 characters">
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                aria-controls="signupPassword" data-target="signupPassword">
+                                Show
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Public registration is restricted to residents -->
+
+                    <label>
+                        Account type
+
+                        <input
+                            type="text"
+                            value="Resident"
+                            readonly
+                            aria-readonly="true">
+                    </label>
+
+
+                    <button
+                        class="btn btn-primary auth-submit"
+                        type="submit">
+
+                        Create account
+
+                    </button>
+
+                </form>
+
+
+                <p class="auth-switch">
+                    Already have an account?
+
+                    <button
+                        type="button"
+                        class="auth-link"
+                        id="goLogin">
+                        Log in
+                    </button>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="auth.js" defer></script>
+
+</body>
+</html>

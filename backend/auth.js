@@ -2,24 +2,15 @@
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
-const toast = $('#toast');
+function showFormMessage(form, message, error = false) {
+    const status = $('[data-form-message]', form);
+    status.textContent = message;
+    status.classList.toggle('error', error);
+}
 
-// ==================================
-// TOAST NOTIFICATION
-// ==================================
-
-function showToast(message) {
-    if (!toast) {
-        alert(message);
-        return;
-    }
-
-    toast.textContent = message;
-    toast.classList.add('show');
-
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 3500);
+function showFieldError(field, message) {
+    field.setCustomValidity(message);
+    field.reportValidity();
 }
 
 // Safe event listener
@@ -48,12 +39,20 @@ function showAuthTab(tab) {
 
     if (loginTab) loginTab.classList.toggle('active', login);
     if (signupTab) signupTab.classList.toggle('active', !login);
+    loginTab.setAttribute('aria-pressed', String(login));
+    signupTab.setAttribute('aria-pressed', String(!login));
 }
 
 on('#loginTab', 'click', () => showAuthTab('login'));
 on('#signupTab', 'click', () => showAuthTab('signup'));
-on('#goSignup', 'click', () => showAuthTab('signup'));
-on('#goLogin', 'click', () => showAuthTab('login'));
+on('#goSignup', 'click', () => {
+    showAuthTab('signup');
+    $('#signupForm [name="name"]').focus();
+});
+on('#goLogin', 'click', () => {
+    showAuthTab('login');
+    $('#loginForm [name="identity"]').focus();
+});
 
 // ==================================
 // PASSWORD VISIBILITY
@@ -137,6 +136,7 @@ on('#loginForm', 'submit', async function(event) {
 
     const loginForm = event.currentTarget;
     const form = new FormData(loginForm);
+    showFormMessage(loginForm, '');
 
     const payload = {
 
@@ -148,7 +148,7 @@ on('#loginForm', 'submit', async function(event) {
 
     if (!payload.phone || !payload.password) {
 
-        showToast('Enter your phone number and password.');
+        showFieldError(loginForm.elements[payload.phone ? 'password' : 'identity'], 'Enter your phone number and password.');
 
         return;
     }
@@ -205,7 +205,7 @@ on('#loginForm', 'submit', async function(event) {
 
         }
 
-        showToast('Login successful! Opening your dashboard...');
+        showFormMessage(loginForm, 'Signed in. Opening your dashboard.');
 
         window.location.replace(destination);
 
@@ -213,7 +213,7 @@ on('#loginForm', 'submit', async function(event) {
 
         console.error('Login error:', error);
 
-        showToast(error.message);
+        showFormMessage(loginForm, error.message, true);
 
     } finally {
 
@@ -235,6 +235,7 @@ on('#signupForm', 'submit', async function(event) {
 
     const signupForm = event.currentTarget;
     const form = new FormData(signupForm);
+    showFormMessage(signupForm, '');
 
     const payload = {
 
@@ -255,9 +256,8 @@ on('#signupForm', 'submit', async function(event) {
         payload.password.length < 6
     ) {
 
-        showToast(
-            'Complete all fields. Password must contain at least 6 characters.'
-        );
+        const field = ['name', 'phone', 'flat'].find(key => !payload[key]) || 'password';
+        showFieldError(signupForm.elements[field], field === 'password' ? 'Use at least 6 characters.' : 'Complete this field.');
 
         return;
     }
@@ -295,15 +295,14 @@ on('#signupForm', 'submit', async function(event) {
             identityInput.value = payload.phone;
         }
 
-        showToast(
-            `Registration successful! User ID: ${result.user_id}. Please log in.`
-        );
+        $('#loginPassword').focus();
+        showFormMessage($('#loginForm'), 'Account created (ID ' + result.user_id + '). Sign in to continue.');
 
     } catch (error) {
 
         console.error('Registration error:', error);
 
-        showToast(error.message);
+        showFormMessage(signupForm, error.message, true);
 
     } finally {
 
@@ -321,9 +320,7 @@ on('#signupForm', 'submit', async function(event) {
 
 on('#forgotPassword', 'click', () => {
 
-    showToast(
-        'Password recovery is not configured yet.'
-    );
+    showFormMessage($('#loginForm'), 'Password recovery is not configured yet.', true);
 
 });
 
@@ -336,8 +333,14 @@ $$('[data-demo-phone]').forEach(button => {
         const loginForm = $('#loginForm');
         if (!loginForm) return;
 
+        loginForm.elements.identity.setCustomValidity('');
+        loginForm.elements.password.setCustomValidity('');
         loginForm.elements.identity.value = button.dataset.demoPhone;
         loginForm.elements.password.value = 'Demo@12345';
         loginForm.requestSubmit();
     });
+});
+
+$$('.auth-form input').forEach(input => {
+    input.addEventListener('input', () => input.setCustomValidity(''));
 });

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13253A">
+  <title>SocietyCare</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="navigation.js" defer></script>
+  <style></style>
+</head>
+<body class="template-page">
+  {{BODY}}
+  <template data-name="guest">
+    <main class="auth">
+      <div class="auth-left">
+        <a class="brand" href="index.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
+        <div><p class="auth-display">Community maintenance</p><p>Report maintenance issues and follow repairs in your community.</p></div>
+      </div>
+      <div class="auth-right"><div class="auth-box">{{FLASH}}{{FORM}}</div></div>
+    </main>
+  </template>
+  <template data-name="login">
+    <h1>Sign in</h1>
+    <p class="muted">Use the phone number registered to your account.</p>
+    <form method="post" action="actions.php">
+      <input type="hidden" name="csrf" value="{{CSRF}}">
+      <input type="hidden" name="action" value="login">
+      <div><label for="login-phone">Phone number</label><input class="field" id="login-phone" name="phone" type="tel" autocomplete="username" required></div>
+      <div><label for="login-password">Password</label><input class="field" id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn">Sign in</button>
+    </form>
+    <p>New here? <a href="index.php?view=register">Create an account</a></p>
+    <details class="demo">
+      <summary>Demo accounts</summary>
+      <dl>
+        <dt>Resident</dt><dd>01000000001</dd>
+        <dt>Committee</dt><dd>01000000003</dd>
+        <dt>Worker</dt><dd>01000000004</dd>
+        <dt>Password</dt><dd>Demo@12345</dd>
+      </dl>
+    </details>
+  </template>
+  <template data-name="register">
+    <h1>Create an account</h1>
+    <p class="muted">Enter your contact details and flat number.</p>
+    <form method="post" action="actions.php">
+      <input type="hidden" name="csrf" value="{{CSRF}}">
+      <input type="hidden" name="action" value="register">
+      <div><label for="register-name">Full name</label><input class="field" id="register-name" name="full_name" autocomplete="name" required maxlength="100"></div>
+      <div><label for="register-phone">Phone number</label><input class="field" id="register-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20"></div>
+      <div><label for="register-flat">House or flat</label><input class="field" id="register-flat" name="house_flat" required maxlength="80" placeholder="A-302"></div>
+      <div><label for="register-password">Password</label><input class="field" id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-help"><small class="muted" id="password-help">Use at least 8 characters.</small></div>
+      <button class="btn">Create account</button>
+    </form>
+    <p>Already registered? <a href="index.php">Sign in</a></p>
+  </template>
+  <template data-name="app">
+    <div class="app-shell">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+      <aside class="sidebar" id="workspace-menu">
+        <a class="brand" href="index.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
+        <div class="workspace-label">Community workspace</div>
+        <nav class="nav" aria-label="Main navigation">
+          <a class="nav-link {{NAV_OVERVIEW}}" href="index.php">Overview</a>
+          <a class="nav-link {{NAV_ALL}}" href="index.php?view=all">All issues</a>
+          <a class="nav-link {{NAV_MINE}}" href="index.php?view=mine">{{MINE_LABEL}}</a>
+          {{REPORT_LINK}}{{ADMIN_LINK}}
+          <a class="nav-link {{NAV_NOTIFICATIONS}}" href="index.php?view=notifications">Notifications {{UNREAD_COUNT}}</a>
+        </nav>
+        <div class="sidebar-bottom profile">
+          <div class="profile-info"><strong>{{USER_NAME}}</strong><span>{{ROLE}}</span></div>
+          <form method="post" action="actions.php">
+            <input type="hidden" name="csrf" value="{{CSRF}}">
+            <input type="hidden" name="action" value="logout">
+            <button class="signout">Sign out</button>
+          </form>
+        </div>
+      </aside>
+      <div class="template-workspace">
+        <header class="topbar">
+          <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false">Menu</button>
+          <strong>SocietyCare</strong>
+        </header>
+        <main class="main" id="main-content" tabindex="-1"><div class="page-content">{{FLASH}}{{CONTENT}}</div></main>
+        <footer class="site-footer">SocietyCare · Community maintenance</footer>
+      </div>
+    </div>
+  </template>
+  <template data-name="flash"><div class="flash {{ERROR}}" role="status">{{MESSAGE}}</div></template>
+  <template data-name="dashboard">
+    <header class="page-heading">
+      <div><h1>{{HEADING}}</h1><p>Track maintenance requests and repairs in your community.</p></div>
+      {{REPORT_BUTTON}}
+    </header>
+    <section class="stat-grid" aria-label="Issue summary">
+      <div class="stat-card"><span>Total reports</span><strong>{{TOTAL}}</strong></div>
+      <div class="stat-card"><span>Open and assigned</span><strong>{{ACTIVE}}</strong></div>
+      <div class="stat-card"><span>In progress</span><strong>{{PROGRESS}}</strong></div>
+      <div class="stat-card"><span>Resolved</span><strong>{{CLOSED}}</strong></div>
+    </section>
+    <section class="panel issue-panel" aria-labelledby="issue-list-title">
+      <h2 id="issue-list-title">{{LIST_HEADING}}</h2>
+      <form class="filters" method="get" action="index.php" aria-label="Filter issues">
+        <input type="hidden" name="view" value="{{VIEW}}">
+        <input class="field" type="search" name="search" value="{{SEARCH}}" aria-label="Search by title or tracking number" placeholder="Search by title or tracking number">
+        <select class="field" name="status" aria-label="Filter by status">{{STATUS_OPTIONS}}</select>
+        <button class="btn light">Search</button>
+      </form>
+      <div class="issue-list">{{ISSUES}}</div>
+    </section>
+  </template>
+  <template data-name="issue_row">
+    <a class="issue" href="index.php?issue={{ID}}">
+      <span class="issue-body"><b>{{TITLE}}</b><small>{{TRACKING}} &middot; {{BLOCK}} &middot; {{DATE}} &middot; {{SUPPORTERS}} supporting</small></span>
+      <span class="badge {{STATUS}}">{{STATUS_LABEL}}</span>
+      <span class="issue-chevron" aria-hidden="true"></span>
+    </a>
+  </template>
+  <template data-name="report">
+    <a class="back" href="index.php">Back to overview</a>
+    <header class="page-heading"><h1>Report an issue</h1><p class="muted">Tell the maintenance team what happened and where to find it.</p></header>
+    <div class="report-layout">
+      <section class="panel form-panel">
+        <h2>Issue details</h2>
+        <form method="post" action="actions.php">
+          <input type="hidden" name="csrf" value="{{CSRF}}">
+          <input type="hidden" name="action" value="report">
+          <div class="form-grid">
+            <div class="full"><label for="report-title">Issue title</label><input class="field" id="report-title" name="title" required maxlength="160" placeholder="Example: Entrance light is out"></div>
+            <div><label for="report-category">Category</label><select class="field" id="report-category" name="category_id" required><option value="">Choose category</option>{{CATEGORIES}}</select></div>
+            <div><label for="report-location">Location</label><select class="field" id="report-location" name="location_id" required><option value="">Choose location</option>{{LOCATIONS}}</select></div>
+            <div><label for="report-priority">Priority</label><select class="field" id="report-priority" name="priority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div>
+            <div class="full"><label for="report-description">Description</label><textarea class="field" id="report-description" name="description" required maxlength="5000" placeholder="Include the exact location and when you first noticed the problem."></textarea></div>
+          </div>
+          <div class="form-footer"><button class="btn">Submit report</button><a class="btn light" href="index.php">Cancel</a></div>
+        </form>
+      </section>
+      <aside class="panel side-note">
+        <h2>Before you submit</h2>
+        <p class="muted">Check whether a neighbor has already reported the same problem. You can support an existing issue from its detail page.</p>
+        <ul><li><a href="index.php?view=all">Browse existing issues</a></li></ul>
+      </aside>
+    </div>
+  </template>
+  <template data-name="option"><option value="{{VALUE}}">{{LABEL}}</option></template>
+  <template data-name="status_option"><option value="{{VALUE}}" {{SELECTED}}>{{LABEL}}</option></template>
+  <template data-name="report_button"><a class="btn" href="index.php?view=report">+ Report an issue</a></template>
+  <template data-name="report_link"><a class="nav-link {{NAV_REPORT}}" href="index.php?view=report">Report an issue</a></template>
+  <template data-name="admin_link"><a class="nav-link {{NAV_ADMIN}}" href="index.php?view=admin">Administrator</a></template>
+  <template data-name="access_denied"><div class="panel form-panel"><h2>Access denied</h2><p class="muted">This page is for committee administrators only.</p><a class="btn light" href="index.php">Back to overview</a></div></template>
+  <template data-name="admin">
+    <header class="admin-intro"><span class="eyebrow">Committee workspace</span><h1>Administrator</h1><p class="muted">Review open reports, assignments, and deadlines.</p></header>
+    <div class="cards">
+      <div class="card"><small>Open issues</small><b>{{OPEN_COUNT}}</b></div>
+      <div class="card"><small>Need assignment</small><b>{{UNASSIGNED_COUNT}}</b></div>
+      <div class="card"><small>Overdue</small><b>{{OVERDUE_COUNT}}</b></div>
+      <div class="card"><small>Workers</small><b>{{WORKER_COUNT}}</b></div>
+    </div>
+    <section class="panel admin-list">
+      <h2 id="queue-title">Maintenance queue</h2>
+      <div class="table-window" role="region" aria-labelledby="queue-title" tabindex="0">
+        <table class="admin-table" aria-labelledby="queue-title">
+          <thead><tr><th scope="col">Issue</th><th scope="col">Location</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Worker / deadline</th><th scope="col">Action</th></tr></thead>
+          <tbody>{{ADMIN_ROWS}}</tbody>
+        </table>
+      </div>
+    </section>
+    <p class="admin-help">The original reporter verifies completed repairs from the issue page.</p>
+  </template>
+  <template data-name="admin_row"><tr><td><b>{{TITLE}}</b><small>{{TRACKING}}</small></td><td>{{LOCATION}}</td><td>{{PRIORITY}}</td><td><span class="badge {{STATUS}}">{{STATUS_LABEL}}</span><small>{{FLAG}}</small></td><td>{{WORKER}}<small>{{DUE}}</small></td><td><a href="index.php?issue={{ID}}">Open issue</a></td></tr></template>
+  <template data-name="admin_empty"><tr><td colspan="6">No open maintenance issues.</td></tr></template>
+  <template data-name="assignment_info"><br><b>Assigned to:</b> {{WORKER}} · Due {{DUE}}</template>
+  <template data-name="no_comments"><p class="muted">No comments yet.</p></template>
+  <template data-name="no_actions"><p class="muted">No actions available right now.</p></template>
+  <template data-name="no_issues"><div class="empty">No issues found.</div></template>
+  <template data-name="detail">
+    <a class="back" href="index.php">Back to issues</a>
+    <header class="detail-head">
+      <span class="eyebrow">{{TRACKING}}</span>
+      <h1>{{TITLE}}</h1>
+      <span class="badge {{STATUS}}">{{STATUS_LABEL}}</span> <span class="priority {{PRIORITY}}">{{PRIORITY}} priority</span>
+    </header>
+    <div class="detail-grid">
+      <article class="panel detail">
+        <p>{{DESCRIPTION}}</p>
+        <div class="info">
+          <b>Category:</b> {{CATEGORY}}<br>
+          <b>Location:</b> {{LOCATION}}<br>
+          <b>Reported by:</b> {{REPORTER}} on {{DATE}}{{ASSIGNMENT}}{{DUPLICATE_INFO}}
+        </div>
+        <nav class="detail-nav" aria-label="On this issue">
+          <a href="#progress">Progress</a><a href="#repair-costs">Repair costs</a><a href="#discussion">Discussion</a><a href="#issue-actions">Actions</a>
+        </nav>
+        <section aria-labelledby="progress"><h2 class="section-title" id="progress">Progress</h2>{{UPDATES}}{{DEADLINE_HISTORY}}{{ESCALATIONS}}</section>
+        <section aria-labelledby="repair-costs"><h2 class="section-title" id="repair-costs">Repair costs</h2>{{ESTIMATES}}</section>
+        <section class="discussion" aria-labelledby="discussion">
+          <h2 class="section-title" id="discussion">Discussion</h2>
+          {{COMMENTS}}
+          <form class="comment-form" method="post" action="actions.php">
+            <input type="hidden" name="csrf" value="{{CSRF}}">
+            <input type="hidden" name="action" value="comment">
+            <input type="hidden" name="issue_id" value="{{ID}}">
+            <label for="issue-comment">Add a comment</label>
+            <textarea class="field" id="issue-comment" name="comment" required maxlength="3000"></textarea>
+            <button class="btn">Post comment</button>
+          </form>
+        </section>
+      </article>
+      <aside class="panel action-panel" aria-labelledby="issue-actions">
+        <h2 id="issue-actions">Take action</h2>
+        {{ACTIONS}}
+      </aside>
+    </div>
+  </template>
+  <template data-name="entry"><div class="entry"><b>{{TITLE}}</b><small>{{AUTHOR}} · {{DATE}}</small><p>{{TEXT}}</p></div></template>
+  <template data-name="support_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="support"><input type="hidden" name="issue_id" value="{{ID}}"><p class="muted">Community support: {{COUNT}}</p><button class="btn light">{{BUTTON}}</button></form></template>
+  <template data-name="assign_form"><details class="action-disclosure"><summary>Assign maintenance work</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="assign"><input type="hidden" name="issue_id" value="{{ID}}"><label for="assign-worker">Assign a worker</label><select class="field" id="assign-worker" name="worker_id" required><option value="">Choose worker</option>{{WORKERS}}</select><label for="assignment-due">Due date</label><input class="field" type="datetime-local" id="assignment-due" name="due_at" required><button class="btn">Assign</button></form></details></template>
+  <template data-name="progress_form"><details class="action-disclosure"><summary>Update repair progress</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="progress"><input type="hidden" name="issue_id" value="{{ID}}"><label for="progress-note">{{LABEL}}</label><textarea class="field" id="progress-note" name="note" required maxlength="3000" placeholder="Describe the work"></textarea><button class="btn light">Save progress</button></form></details></template>
+  <template data-name="review_form"><details class="action-disclosure"><summary>Verify the repair</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="review"><input type="hidden" name="issue_id" value="{{ID}}"><label for="review-decision">Verify the repair</label><select class="field" id="review-decision" name="decision"><option value="ACCEPT">Accept and close</option><option value="REOPEN">Request more work</option></select><textarea class="field" name="reason" aria-label="Reason for requesting more work" maxlength="500" placeholder="Reason if requesting more work"></textarea><button class="btn">Submit review</button></form></details></template>
+  <template data-name="notifications">
+    <header class="page-heading"><h1>Notifications</h1><p class="muted">Updates on assignments, repairs, and estimates.</p></header>
+    <section class="panel notification-list" aria-label="Notification history">{{NOTIFICATION_ROWS}}</section>
+  </template>
+  <template data-name="notification_row">
+    <div class="notification-row">
+      <span class="notice-icon" aria-hidden="true">&#9993;</span>
+      <div><p>{{MESSAGE}}</p><small>{{DATE}} &middot; {{STATE}}</small>{{ISSUE_LINK}}</div>
+      {{READ_BUTTON}}
+    </div>
+  </template>
+  <template data-name="notification_read_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="notification_read"><input type="hidden" name="notification_id" value="{{ID}}"><button class="btn light">Mark read</button></form></template>
+  <template data-name="notification_issue_link"><a href="index.php?issue={{ID}}">View issue</a></template>
+  <template data-name="no_notifications"><div class="empty">No notifications yet.</div></template>
+  <template data-name="duplicate_info"><br><b>Duplicate of:</b> <a href="index.php?issue={{ID}}">{{TRACKING}}</a></template>
+  <template data-name="duplicate_form"><details class="action-disclosure"><summary>Link a duplicate report</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="duplicate"><input type="hidden" name="issue_id" value="{{ID}}"><label for="duplicate-original">Link duplicate report</label><select class="field" id="duplicate-original" name="original_id" required><option value="">Choose original issue</option>{{ORIGINAL_OPTIONS}}</select><button class="btn light">Link duplicate</button></form></details></template>
+  <template data-name="deadline_form"><details class="action-disclosure"><summary>Extend the deadline</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="deadline"><input type="hidden" name="issue_id" value="{{ID}}"><label for="extended-due">Extend deadline</label><input class="field" type="datetime-local" id="extended-due" name="new_due_at" required><input class="field" name="reason" aria-label="Reason for extending the deadline" required maxlength="500" placeholder="Reason"><button class="btn light">Extend deadline</button></form></details></template>
+  <template data-name="escalate_form"><details class="action-disclosure"><summary>Escalate overdue work</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="escalate"><input type="hidden" name="issue_id" value="{{ID}}"><label for="escalation-note">Escalate overdue work</label><input class="field" id="escalation-note" name="note" required maxlength="500" placeholder="Why is this urgent?"><button class="btn red">Escalate</button></form></details></template>
+  <template data-name="estimate_form"><details class="action-disclosure"><summary>Submit a repair estimate</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="estimate"><input type="hidden" name="issue_id" value="{{ID}}"><label for="estimate-purpose">Submit repair estimate</label><input class="field" id="estimate-purpose" name="purpose" required maxlength="255" placeholder="Purpose"><small>Item / quantity / unit cost (৳). Fill at least one row.</small><div class="form-line"><input class="field" name="line_description[]" aria-label="Item 1 description" placeholder="Item 1"><input class="field" type="number" name="quantity[]" aria-label="Item 1 quantity" min="0.01" step="0.01" placeholder="Qty"><input class="field" type="number" name="unit_cost[]" aria-label="Item 1 unit cost in taka" min="0" step="0.01" placeholder="Cost"></div><div class="form-line"><input class="field" name="line_description[]" aria-label="Item 2 description" placeholder="Item 2"><input class="field" type="number" name="quantity[]" aria-label="Item 2 quantity" min="0.01" step="0.01" placeholder="Qty"><input class="field" type="number" name="unit_cost[]" aria-label="Item 2 unit cost in taka" min="0" step="0.01" placeholder="Cost"></div><div class="form-line"><input class="field" name="line_description[]" aria-label="Item 3 description" placeholder="Item 3"><input class="field" type="number" name="quantity[]" aria-label="Item 3 quantity" min="0.01" step="0.01" placeholder="Qty"><input class="field" type="number" name="unit_cost[]" aria-label="Item 3 unit cost in taka" min="0" step="0.01" placeholder="Cost"></div><button class="btn light">Submit estimate</button></form></details></template>
+  <template data-name="estimate_card"><div class="workflow-box"><h4>{{PURPOSE}}</h4><small>Submitted by {{AUTHOR}} · {{DATE}}</small>{{LINE_ROWS}}<p><b>Estimated total: ৳{{TOTAL}}</b> · {{OUTCOME}}</p>{{REASON}}{{EXPENSES}}{{DECISION_FORM}}{{EXPENSE_FORM}}</div></template>
+  <template data-name="cost_row"><div class="cost-row"><span>{{DESCRIPTION}} × {{QUANTITY}}</span><b>৳{{AMOUNT}}</b></div></template>
+  <template data-name="expense_row"><div class="cost-row"><span>Spent: {{DESCRIPTION}} · {{DATE}}</span><b>৳{{AMOUNT}}</b></div></template>
+  <template data-name="estimate_decision_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="estimate_decision"><input type="hidden" name="issue_id" value="{{ISSUE_ID}}"><input type="hidden" name="estimate_id" value="{{ESTIMATE_ID}}"><label for="decision-{{ESTIMATE_ID}}">Committee decision</label><select class="field" id="decision-{{ESTIMATE_ID}}" name="outcome"><option value="APPROVED">Approve</option><option value="REJECTED">Reject</option></select><input class="field" name="reason" aria-label="Reason for the committee decision" maxlength="500" placeholder="Reason (required for rejection)"><button class="btn light">Save decision</button></form></template>
+  <template data-name="expense_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="expense"><input type="hidden" name="issue_id" value="{{ISSUE_ID}}"><input type="hidden" name="estimate_id" value="{{ESTIMATE_ID}}"><label for="expense-description-{{ESTIMATE_ID}}">Record actual expense</label><input class="field" id="expense-description-{{ESTIMATE_ID}}" name="description" required maxlength="255" placeholder="Description"><input class="field" type="number" name="amount" aria-label="Expense amount in taka" min="0.01" step="0.01" required placeholder="Amount (৳)"><input class="field" type="date" name="spent_on" aria-label="Date spent" required><button class="btn light">Save expense</button></form></template>
+  <template data-name="no_estimates"><p class="muted">No repair estimates yet.</p></template>
+</body>
+</html>
