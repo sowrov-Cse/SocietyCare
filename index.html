@@ -1,722 +1,351 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e5ede2">
-  <title>SocietyCare</title>
-  <style>
-:root {
-  color-scheme: light;
-  --ink: #192d25;
-  --muted: #52685c;
-  --accent: #17634e;
-  --accent-deep: #114c3c;
-  --forest: #152f27;
-  --line: #ccdacf;
-  --page: #e5ede2;
-  --paper: #f3f6ed;
-  --cream: #f8f3e6;
-  --lime: #def09d;
-  --radius: 20px;
-  --shadow: 0 10px 28px #203e2d0d, 0 2px 4px #203e2d06;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-*, *::before, *::after { box-sizing: border-box; }
-body {
-  margin: 0;
-  color: var(--ink);
-  background: var(--page);
-  font: 1rem/1.55 "Segoe UI", system-ui, sans-serif;
-}
-button, input, textarea, select { font: inherit; }
-a { color: inherit; text-decoration: none; }
-button, summary { cursor: pointer; }
-img { display: block; max-width: 100%; }
-h1, h2, h3, h4, p { margin: 0; }
-h1, h2, h3 { letter-spacing: -.035em; line-height: 1.13; }
-p, small, b, a { overflow-wrap: break-word; }
-[id] { scroll-margin-top: 8rem; }
-:is(a,button,input,select,textarea,summary):focus-visible {
-  outline: 3px solid #1a8064;
-  outline-offset: 4px;
-}
-.sr-only, .motion-switch {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.skip-link { position: absolute; z-index: 20; top: .75rem; left: 1rem; transform: translateY(-160%); }
-.skip-link:focus { transform: none; }
-.muted { color: var(--muted); }
-.eyebrow {
-  display: block;
-  color: var(--accent-deep);
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
+    <title>SocietyCare — Community Management</title>
 
-/* Shared page frame */
-.shell { min-height: 100vh; display: flex; flex-direction: column; }
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: #eef4e9f5;
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid #bfcfc1;
-}
-.header-inner, .content, .site-footer {
-  width: min(100% - 3rem, 82rem);
-  margin-inline: auto;
-}
-.header-inner { min-height: 78px; display: flex; align-items: center; gap: clamp(.8rem,2vw,2rem); }
-.header-logo { display: flex; align-items: center; flex: none; }
-.header-logo img { width: 95px; height: 65px; object-fit: contain; }
-.nav { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px; }
-.nav a {
-  display: flex;
-  align-items: center;
-  min-height: 43px;
-  padding: .5rem .75rem;
-  border-radius: 10px;
-  color: #40594b;
-  font-size: .875rem;
-  font-weight: 700;
-}
-.nav a:hover { background: #dce9dc; color: var(--accent-deep); }
-.nav a.active { color: #163c2f; background: #d9e9d6; box-shadow: inset 0 -2px #498367; }
-.header-account { display: flex; align-items: center; gap: .8rem; min-width: 0; }
-.header-account > span { min-width: 0; }
-.header-account b, .header-account small { display: block; }
-.header-account b { font-size: .875rem; line-height: 1.2; }
-.header-account small { color: var(--muted); font-size: .75rem; }
-.signout { white-space: nowrap; }
-.main {
-  flex: 1;
-  background:
-    radial-gradient(ellipse at top right, #c8dfd0 0%, transparent 45%),
-    radial-gradient(ellipse at 0% 25%, #d6e6ce 0%, transparent 36%),
-    var(--page);
-}
-.content { padding-block: clamp(1.5rem,3vw,3rem) 4rem; }
-.site-footer { padding-block: 1.15rem; color: var(--muted); font-size: .875rem; }
-.site-footer b { color: var(--ink); }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-/* Buttons and form fields */
-.btn, .signout {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: .65rem 1.05rem;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  color: #f7fbf0;
-  background: var(--accent);
-  text-align: center;
-  font-size: .875rem;
-  font-weight: 750;
-  line-height: 1.3;
-  transition: background .18s ease, box-shadow .18s ease;
-}
-.btn:hover { background: var(--accent-deep); box-shadow: 0 4px 12px #174d3a22; }
-.btn.light, .signout { border-color: #bbd1bf; background: #e3eee0; color: #204d37; }
-.btn.light:hover, .signout:hover { background: #d1e5d5; }
-.btn.red { background: #f2e0d8; border-color: #e1c1b4; color: #863f2a; }
-.btn.red:hover { background: #ebd3c7; }
-label { display: block; margin-bottom: .4rem; font-weight: 700; font-size: .875rem; }
-.field {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: .65rem .8rem;
-  border: 1px solid #b9ccbd;
-  border-radius: 10px;
-  background: #f8faf3;
-  color: var(--ink);
-}
-.field::placeholder { color: #596e62; opacity: 1; }
-.field:focus { border-color: #29795e; background: #fbfcf7; }
-select.field {
-  appearance: none;
-  padding-right: 2.5rem;
-  background-image: linear-gradient(45deg, transparent 50%, #426652 50%), linear-gradient(135deg, #426652 50%, transparent 50%);
-  background-position: right 18px center, right 13px center;
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-}
-select.field:focus { background-color: #fbfcf7; }
-textarea.field { min-height: 115px; resize: vertical; }
-.flash { margin-bottom: 1.25rem; padding: .9rem 1rem; border: 1px solid #b7d6c0; border-left: 4px solid var(--accent); border-radius: 10px; background: #e3f0e1; }
-.flash.error { border-color: #dfb6a9; border-left-color: #a54731; color: #7e3728; background: #f5e1db; }
-.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: .5rem; color: var(--accent-deep); font-weight: 700; font-size: .875rem; }
-.back:hover { text-decoration: underline; }
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-/* Dashboard and automatic banner */
-.hero-slider { position: relative; margin-bottom: 1.6rem; }
-.hero-window { position: relative; overflow: hidden; isolation: isolate; border-radius: 24px; background: var(--forest); box-shadow: 0 15px 38px #15382929; }
-.hero-track { display: grid; }
-.hero-track > .heading {
-  --hero-color: #16392e;
-  grid-area: 1 / 1;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  min-height: clamp(275px, 26vw, 350px);
-  padding: clamp(1.5rem,3.5vw,3.25rem);
-  padding-bottom: max(4.75rem,3.5vw);
-  color: #fcf8e9;
-  background:
-    linear-gradient(90deg, var(--hero-color) 0%, var(--hero-color) 33%, transparent 100%),
-    url("Images/background.svg") right center / auto 120% no-repeat,
-    var(--hero-color);
-  animation: slide-cycle 18s linear infinite;
-}
-.hero-track > .slide-two { --hero-color: #193b43; animation-delay: -12s; }
-.hero-track > .slide-three { --hero-color: #31432b; animation-delay: -6s; }
-.hero-copy { max-width: 35rem; min-width: 0; }
-.hero-copy .eyebrow { color: #e7eead; }
-.hero-copy :is(h1,h2) {
-  margin-block: .45rem .7rem;
-  font: 500 clamp(2.25rem,4.8vw,4.25rem)/.99 Georgia, serif;
-  letter-spacing: -.052em;
-}
-.hero-copy p { color: #e4eee4; max-width: 30rem; }
-.hero-copy .btn { margin-top: 1.15rem; background: var(--lime); color: #223d24; }
-.hero-copy .btn:hover { background: #eaf5c0; }
-.motion-label {
-  position: absolute;
-  z-index: 2;
-  bottom: 1rem;
-  right: 1rem;
-  min-height: 42px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  padding: .4rem .8rem;
-  border: 1px solid #baccc0;
-  border-radius: 8px;
-  background: #17392f;
-  color: #f4f8ed;
-  cursor: pointer;
-}
-.motion-label .resume, .motion-switch:checked + .motion-label .pause { display: none; }
-.motion-switch:checked + .motion-label .resume { display: inline; }
-.motion-switch:focus-visible + .motion-label { outline: 3px solid var(--lime); outline-offset: 3px; }
-.hero-window::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--lime);
-  transform-origin: left;
-  pointer-events: none;
-  animation: slide-progress 6s linear infinite;
-}
-.motion-switch:checked ~ .hero-window :is(.heading),
-.motion-switch:checked ~ .hero-window::after,
-.hero-window:is(:hover,:focus-within) .heading,
-.hero-window:is(:hover,:focus-within)::after { animation-play-state: paused; }
-@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes slide-cycle {
-  0%, 28% { visibility: visible; transform: translateX(0); }
-  33.333% { visibility: visible; transform: translateX(-100%); }
-  33.334%, 94.667% { visibility: hidden; transform: translateX(100%); }
-  95% { visibility: visible; transform: translateX(100%); }
-  100% { visibility: visible; transform: translateX(0); }
-}
-
-.section-heading { font-size: clamp(1.4rem,2.5vw,1.8rem); margin: 0 0 .85rem; }
-.cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; margin-bottom: clamp(1.5rem,3vw,2.4rem); }
-.card, .panel {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  box-shadow: var(--shadow);
-}
-.card {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: .6rem;
-  padding: clamp(.85rem,2vw,1.3rem);
-  border-top: 3px solid var(--metric, #4a8464);
-}
-.card:nth-child(2) { --metric: #598199; }
-.card:nth-child(3) { --metric: #a07c36; }
-.card:nth-child(4) { --metric: #5a8160; }
-.card small { color: var(--muted); font-size: .875rem; font-weight: 700; }
-.card b { font-size: clamp(1.8rem,3vw,2.65rem); font-weight: 720; line-height: 1; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-.grid, .detail-grid, .report-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(17rem, .36fr); align-items: start; gap: 1.15rem; }
-.panel h2 { padding: 1.25rem 1.35rem; font-size: 1.35rem; }
-.issue-panel { overflow: hidden; }
-.filters {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(9rem,.45fr) auto;
-  align-items: center;
-  gap: .65rem;
-  padding: .85rem 1.35rem;
-  border-block: 1px solid var(--line);
-  background: #e8f0e3;
-}
-.filters .field { font-size: .875rem; }
-.issue {
-  display: grid;
-  grid-template-columns: auto minmax(0,1fr) auto auto;
-  gap: .85rem;
-  align-items: center;
-  padding: 1rem 1.35rem;
-  border-bottom: 1px solid var(--line);
-}
-.issue:last-child { border: 0; }
-.issue:hover { background: #e7f1e3; }
-.issue:focus-visible { outline-offset: -4px; }
-.icon, .notice-icon {
-  width: 2.65rem;
-  height: 2.65rem;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  color: var(--accent-deep);
-  background: #dfedda;
-  font-weight: 800;
-}
-.issue-body b { display: block; line-height: 1.35; }
-.issue-body small, .entry small, .notification-row small { display: block; color: var(--muted); font-size: .8125rem; }
-.issue-body small { margin-top: .25rem; }
-.issue-chevron { display: block; inline-size: 7px; block-size: 7px; border-top: 2px solid #618373; border-right: 2px solid #618373; transform: rotate(45deg); }
-.badge { display: inline-flex; align-items: center; max-width: 100%; padding: .22rem .6rem; border-radius: .55rem; background: #e4ebe1; color: #425849; font-size: .8125rem; font-weight: 700; line-height: 1.35; }
-.badge.OPEN { background: #dceafe; color: #274f76; }
-.badge.ASSIGNED { background: #e9e4f7; color: #59447c; }
-.badge.IN_PROGRESS { background: #f5e8c9; color: #73510d; }
-.badge.AWAITING_VERIFICATION { background: #d8eee9; color: #205a4e; }
-.badge.CLOSED { background: #dbeed7; color: #335d36; }
-.badge.REOPENED { background: #f5e1d9; color: #823f2d; }
-.side-note { padding: 1.35rem; background: var(--cream); border-color: #ded7c5; }
-.side-note h2 { padding: 0; margin-bottom: .7rem; }
-.side-note ul { list-style: none; margin: 0; padding: 0; }
-.side-note li + li { border-top: 1px solid #ded7c5; }
-.side-note li a { display: block; padding: .82rem 0; font-weight: 720; color: var(--accent-deep); }
-.side-note li a:hover { text-decoration: underline; }
-.side-note > .btn { margin-top: .85rem; }
-.empty { padding: 2rem 1.35rem; color: var(--muted); }
-
-/* Reporting, issue detail and committee pages */
-.page-heading, .admin-intro, .detail-head {
-  padding: clamp(1.2rem,3vw,2.25rem);
-  margin-bottom: 1.35rem;
-  border: 1px solid #bdcfbe;
-  border-radius: var(--radius);
-  background: linear-gradient(115deg,#edf2e4,#d3e6d8);
-}
-.page-heading h1, .admin-intro h1, .detail-head h1 { margin: .2rem 0 .55rem; font: 500 clamp(2rem,4vw,3.4rem)/1.06 Georgia, serif; letter-spacing: -.045em; }
-.form-panel, .detail, .action-panel { padding: clamp(1rem,2.2vw,1.65rem); }
-.form-panel h2 { padding: 0; margin-bottom: 1rem; }
-.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
-.form-grid .full { grid-column: 1 / -1; }
-.form-footer { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.report-layout .side-note p + p { margin-top: .8rem; }
-.detail-head .badge { margin-top: .25rem; }
-.detail-head .eyebrow { font-variant-numeric: tabular-nums; }
-.detail { overflow-wrap: anywhere; }
-.detail > p:first-child { font-size: 1.025rem; }
-.info { margin-block: 1rem; padding: 1rem; border-radius: 12px; background: #e2eee1; }
-.info a, .notification-row a { text-decoration: underline; text-underline-offset: .2em; color: var(--accent-deep); font-weight: 700; }
-.detail-nav { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 1px solid var(--line); padding-block: .2rem .75rem; }
-.detail-nav a { padding: .4rem .65rem; border-radius: 6px; color: var(--accent-deep); background: #e8f0e3; font-size: .875rem; font-weight: 700; }
-.detail-nav a:hover { background: #d5e7d5; }
-.detail .section-title { margin-block: 1.45rem .75rem; padding: 0; font-size: 1.25rem; }
-.entry { position: relative; margin-left: .28rem; padding: .45rem 0 .9rem 1.2rem; border-left: 2px solid #cadfcf; }
-.entry::before { content: ""; position: absolute; left: -.34rem; top: .75rem; width: .55rem; height: .55rem; border-radius: 50%; background: #4c8b67; box-shadow: 0 0 0 3px var(--paper); }
-.entry p { margin-top: .3rem; color: var(--muted); }
-.discussion .entry { margin: .6rem 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: #eaf1e6; }
-.discussion .entry::before { content: none; }
-.comment-form { margin-top: 1rem; }
-.comment-form .btn { margin-top: .65rem; }
-.action-panel { position: sticky; top: 6rem; }
-.action-panel h2 { padding: 0; margin-bottom: .8rem; }
-.action-panel > form { margin-bottom: .85rem; }
-.action-panel > form > .btn { margin-top: .55rem; }
-.action-disclosure { margin-top: .55rem; border: 1px solid var(--line); border-radius: 10px; background: #e9f1e6; }
-.action-disclosure[open] { background: #f0f5eb; }
-.action-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .75rem .85rem; font-size: .875rem; font-weight: 750; list-style: none; }
-.action-disclosure summary:hover { color: var(--accent-deep); background: #dfecde; border-radius: 9px; }
-.action-disclosure summary::-webkit-details-marker { display: none; }
-.action-disclosure summary::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 3px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.action-disclosure[open] summary::after { transform: rotate(225deg); }
-.action-disclosure form { padding: .85rem; border-top: 1px solid var(--line); }
-.action-disclosure :is(.field,.btn), .workflow-box form :is(.field,.btn) { margin-bottom: .55rem; }
-.action-disclosure form small { display: block; margin-bottom: .65rem; color: var(--muted); }
-.form-line { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.45fr) minmax(0,.65fr); gap: .3rem; }
-.form-line .field { padding-inline: .4rem; font-size: .875rem; }
-.workflow-box { margin-block: .65rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: #eaf1e5; }
-.workflow-box p { margin-block: .55rem; }
-.workflow-box small { color: var(--muted); }
-.workflow-box form { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line); }
-.cost-row { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; border-bottom: 1px solid var(--line); padding-block: .45rem; font-size: .875rem; }
-.cost-row b { white-space: nowrap; }
-.admin-list { overflow: hidden; }
-.table-window { overflow-x: auto; }
-.admin-table { width: 100%; min-width: 680px; border-collapse: collapse; text-align: left; }
-.admin-table th, .admin-table td { padding: .9rem 1rem; border-top: 1px solid var(--line); font-size: .875rem; }
-.admin-table th { background: #e7efe4; color: #3d5a4a; }
-.admin-table tr:hover td { background: #ebf2e7; }
-.admin-table td small { display: block; color: var(--muted); font-size: .8125rem; margin-top: .2rem; }
-.admin-table td small:empty { display: none; }
-.admin-table td a { color: var(--accent-deep); font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
-.admin-help { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid #d9d2bf; border-radius: 12px; background: var(--cream); }
-.notification-list { overflow: hidden; }
-.notification-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .9rem; padding: 1rem 1.35rem; border-top: 1px solid var(--line); }
-.notification-row p { font-weight: 650; }
-.notification-row small { margin-block: .25rem; }
-.notification-row:has(form) { background: #e7f1df; }
-
-/* Sign in and registration */
-.auth { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); min-height: 100vh; }
-.auth-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: clamp(1.5rem,5vw,5rem);
-  color: #fbf8e9;
-  background: linear-gradient(145deg,#15352bf5,#18493cb8), url("Images/background.svg") 60% bottom / cover no-repeat, var(--forest);
-}
-.auth-left .brand { align-self: flex-start; padding: .45rem .75rem; border-radius: 12px; background: #ecf4e6; }
-.auth-left .brand img { width: clamp(95px,12vw,160px); }
-.auth-left h1 { font: 500 clamp(2.75rem,6.5vw,6.6rem)/.94 Georgia, serif; letter-spacing: -.06em; }
-.auth-left h1 span { display: block; color: var(--lime); }
-.auth-left p { margin-top: 1rem; max-width: 29rem; color: #e8f0e0; }
-.auth-right { display: grid; place-items: center; padding: clamp(1rem,4vw,3.5rem); background: radial-gradient(at 95% 10%,#c6dece,transparent 50%),var(--page); }
-.auth-box { width: min(100%,29rem); padding: clamp(1.2rem,3.5vw,2.4rem); border: 1px solid #c9d8c6; border-radius: 23px; background: var(--paper); box-shadow: 0 18px 50px #193b2724; }
-.auth-box h2 { margin-block: .25rem .55rem; font: 500 clamp(2.25rem,4vw,3.35rem)/1.08 Georgia, serif; letter-spacing: -.045em; }
-.auth-box form { display: grid; gap: .9rem; margin-block: 1.4rem 1rem; }
-.auth-box form .btn { width: 100%; }
-.auth-box > p a { color: var(--accent-deep); font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
-.demo { margin-top: 1.25rem; border: 1px solid #d3dfcf; border-radius: 10px; background: #e6eee0; padding: .7rem .85rem; font-size: .875rem; }
-.demo summary { color: var(--accent-deep); font-weight: 750; }
-.demo dl { display: grid; grid-template-columns: auto minmax(0,1fr); gap: .2rem .7rem; margin: .65rem 0 0; }
-.demo dd { margin: 0; overflow-wrap: anywhere; }
-
-@media (max-width: 1120px) {
-  .header-inner { flex-wrap: wrap; gap: .15rem .9rem; padding-bottom: .4rem; }
-  .header-account { margin-left: auto; }
-  .nav { flex: 0 0 100%; order: 3; }
-  .action-panel { top: 9rem; }
-}
-@media (max-width: 800px) {
-  .site-header { position: relative; }
-  .header-inner, .content, .site-footer { width: calc(100% - 2rem); }
-  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .grid, .detail-grid, .report-layout { grid-template-columns: minmax(0,1fr); }
-  .action-panel { position: static; }
-  .auth { grid-template-columns: minmax(0,1fr); }
-  .auth-left { gap: 1.25rem; }
-  .auth-left h1 span { display: inline; }
-}
-@media (max-width: 520px) {
-  .header-inner, .content, .site-footer { width: calc(100% - 1.5rem); }
-  .header-account > span { display: none; }
-  .nav a { padding-inline: .52rem; min-height: 39px; }
-  .hero-track > .heading {
-    background-image: linear-gradient(90deg,var(--hero-color) 12%, transparent 150%), url("Images/background.svg");
-    background-size: auto, auto 100%;
-  }
-  .hero-copy p { font-size: .9375rem; }
-  .filters { grid-template-columns: minmax(0,1fr) auto; padding-inline: .85rem; }
-  .filters input { grid-column: 1 / -1; }
-  .form-grid { grid-template-columns: minmax(0,1fr); }
-  .issue { grid-template-columns: auto minmax(0,1fr); padding: .85rem; gap: .35rem .65rem; }
-  .issue > .badge { grid-column: 2; justify-self: start; }
-  .issue-chevron { display: none; }
-  .notification-row { grid-template-columns: auto minmax(0,1fr); padding: .85rem; }
-  .notification-row form { grid-column: 2; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero-track > .heading:not(:first-child), .hero-window::after, .motion-switch, .motion-label { display: none; }
-  .hero-track > .heading { padding-bottom: clamp(1.5rem,4.1vw,4rem); }
-}
-  </style>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  {{BODY}}
-  <template data-name="guest">
-    <main class="auth">
-      <div class="auth-left">
-        <a class="brand" href="index.php"><img src="Images/Logo/SocietyCare.svg" alt="SocietyCare home"></a>
-        <div><h1>Better homes start <span>together.</span></h1><p>Report maintenance issues and follow repairs in your community.</p></div>
-        <small>Resident, committee, and maintenance access</small>
-      </div>
-      <div class="auth-right"><div class="auth-box">{{FLASH}}{{FORM}}</div></div>
-    </main>
-  </template>
-  <template data-name="login">
-    <span class="eyebrow">Account access</span>
-    <h2>Sign in</h2>
-    <p class="muted">Use the phone number registered to your account.</p>
-    <form method="post" action="actions.php">
-      <input type="hidden" name="csrf" value="{{CSRF}}">
-      <input type="hidden" name="action" value="login">
-      <div><label for="login-phone">Phone number</label><input class="field" id="login-phone" name="phone" type="tel" autocomplete="username" required></div>
-      <div><label for="login-password">Password</label><input class="field" id="login-password" name="password" type="password" autocomplete="current-password" required></div>
-      <button class="btn">Sign in</button>
-    </form>
-    <p>New here? <a href="index.php?view=register">Create an account</a></p>
-    <details class="demo">
-      <summary>Demo accounts</summary>
-      <dl>
-        <dt>Resident</dt><dd>01000000001</dd>
-        <dt>Committee</dt><dd>01000000003</dd>
-        <dt>Worker</dt><dd>01000000004</dd>
-        <dt>Password</dt><dd>Demo@12345</dd>
-      </dl>
-    </details>
-  </template>
-  <template data-name="register">
-    <span class="eyebrow">Resident registration</span>
-    <h2>Create an account</h2>
-    <p class="muted">Enter your contact details and flat number.</p>
-    <form method="post" action="actions.php">
-      <input type="hidden" name="csrf" value="{{CSRF}}">
-      <input type="hidden" name="action" value="register">
-      <div><label for="register-name">Full name</label><input class="field" id="register-name" name="full_name" autocomplete="name" required maxlength="100"></div>
-      <div><label for="register-phone">Phone number</label><input class="field" id="register-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20"></div>
-      <div><label for="register-flat">House or flat</label><input class="field" id="register-flat" name="house_flat" required maxlength="80" placeholder="A-302"></div>
-      <div><label for="register-password">Password</label><input class="field" id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-help"><small class="muted" id="password-help">Use at least 8 characters.</small></div>
-      <button class="btn">Create account</button>
-    </form>
-    <p>Already registered? <a href="index.php">Sign in</a></p>
-  </template>
-  <template data-name="app">
-    <div class="shell">
-      <a class="btn skip-link" href="#main-content">Skip to content</a>
-      <header class="site-header">
-        <div class="header-inner">
-          <a class="header-logo" href="index.php"><img src="Images/Logo/SocietyCare.svg" alt="SocietyCare home"></a>
-          <nav class="nav" aria-label="Main navigation">
-            <a class="{{NAV_OVERVIEW}}" href="index.php">Overview</a>
-            <a class="{{NAV_ALL}}" href="index.php?view=all">All issues</a>
-            <a class="{{NAV_MINE}}" href="index.php?view=mine">{{MINE_LABEL}}</a>
-            {{REPORT_LINK}}{{ADMIN_LINK}}
-            <a class="{{NAV_NOTIFICATIONS}}" href="index.php?view=notifications">Notifications {{UNREAD_COUNT}}</a>
-          </nav>
-          <div class="header-account">
-            <span><b>{{USER_NAME}}</b><small>{{ROLE}}</small></span>
-            <form method="post" action="actions.php">
-              <input type="hidden" name="csrf" value="{{CSRF}}">
-              <input type="hidden" name="action" value="logout">
-              <button class="signout">Sign out</button>
-            </form>
-          </div>
+
+<section class="auth-screen" id="authScreen">
+
+    <!-- LEFT VISUAL SECTION -->
+
+    <div class="auth-visual">
+
+        <div class="auth-brand">
+            <span class="brand-mark">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            Society<span>Care</span>
         </div>
-      </header>
-      <main class="main" id="main-content" tabindex="-1"><div class="content">{{FLASH}}{{CONTENT}}</div></main>
-      <footer class="site-footer"><b>SocietyCare</b> &middot; Community maintenance</footer>
-    </div>
-  </template>
-  <template data-name="flash"><div class="flash {{ERROR}}" role="status">{{MESSAGE}}</div></template>
-  <template data-name="dashboard">
-    <div class="hero-slider" aria-label="Community overview">
-      <input class="motion-switch" type="checkbox" id="pause-banner" aria-label="Pause automatic slides">
-      <label class="motion-label" for="pause-banner"><span class="pause">Pause slides</span><span class="resume">Resume slides</span></label>
-      <div class="hero-window">
-        <div class="hero-track">
-          <section class="heading"><div class="hero-copy">
-            <span class="eyebrow">SocietyCare overview</span>
-            <h1>{{HEADING}}</h1>
-            <p>Track maintenance requests and repairs in your community.</p>
-            {{REPORT_BUTTON}}
-          </div></section>
-          <section class="heading slide-two"><div class="hero-copy">
-            <span class="eyebrow">Community reports</span>
-            <h2>See what needs attention.</h2>
-            <p>Browse reported issues and check their latest status.</p>
-            <a class="btn" href="index.php?view=all">Browse issues</a>
-          </div></section>
-          <section class="heading slide-three"><div class="hero-copy">
-            <span class="eyebrow">Personal workspace</span>
-            <h2>Keep repairs moving.</h2>
-            <p>See the issues you reported or the work assigned to you.</p>
-            <a class="btn" href="index.php?view=mine">View your work</a>
-          </div></section>
+
+        <div class="auth-message">
+
+            <span class="auth-kicker">
+                A BETTER WAY TO CARE FOR YOUR COMMUNITY
+            </span>
+
+            <h1>
+                Good communities<br>
+                start with <em>care.</em>
+            </h1>
+
+            <p>
+                One simple place to report local issues, follow repairs,
+                and keep your neighbourhood moving forward.
+            </p>
+
+            <div class="auth-highlights">
+
+                <div>
+                    <b>01</b>
+                    <span>Report community issues</span>
+                </div>
+
+                <div>
+                    <b>02</b>
+                    <span>Track every update</span>
+                </div>
+
+                <div>
+                    <b>03</b>
+                    <span>Make improvements together</span>
+                </div>
+
+            </div>
+
         </div>
-      </div>
-    </div>
-    <section aria-labelledby="activity-title">
-      <h2 class="section-heading" id="activity-title">Maintenance at a glance</h2>
-      <div class="cards">
-        <div class="card"><small>Total reports</small><b>{{TOTAL}}</b></div>
-        <div class="card"><small>Open &amp; assigned</small><b>{{ACTIVE}}</b></div>
-        <div class="card"><small>In progress</small><b>{{PROGRESS}}</b></div>
-        <div class="card"><small>Resolved</small><b>{{CLOSED}}</b></div>
-      </div>
-    </section>
-    <div class="grid">
-      <section class="panel issue-panel">
-        <h2>{{LIST_HEADING}}</h2>
-        <form class="filters" method="get" action="index.php" aria-label="Filter issues">
-          <input type="hidden" name="view" value="{{VIEW}}">
-          <input class="field" type="search" name="search" value="{{SEARCH}}" aria-label="Search by title or tracking number" placeholder="Search by title or tracking number">
-          <select class="field" name="status" aria-label="Filter by status">{{STATUS_OPTIONS}}</select>
-          <button class="btn light">Search</button>
-        </form>
-        <div class="issue-list">{{ISSUES}}</div>
-      </section>
-      <aside class="panel side-note" aria-labelledby="shortcuts-title">
-        <h2 id="shortcuts-title">Quick links</h2>
-        <ul>
-          <li><a href="index.php?view=all">Browse all issues</a></li>
-          <li><a href="index.php?view=mine">Open your workspace</a></li>
-          <li><a href="index.php?view=notifications">Check notifications</a></li>
-        </ul>
-        {{REPORT_BUTTON}}
-      </aside>
-    </div>
-  </template>
-  <template data-name="issue_row">
-    <a class="issue" href="index.php?issue={{ID}}">
-      <span class="icon" aria-hidden="true">&#9874;</span>
-      <span class="issue-body"><b>{{TITLE}}</b><small>{{TRACKING}} &middot; {{BLOCK}} &middot; {{DATE}} &middot; {{SUPPORTERS}} supporting</small></span>
-      <span class="badge {{STATUS}}">{{STATUS_LABEL}}</span>
-      <span class="issue-chevron" aria-hidden="true"></span>
-    </a>
-  </template>
-  <template data-name="report">
-    <a class="back" href="index.php">Back to overview</a>
-    <header class="page-heading"><h1>Report an issue</h1><p class="muted">Tell the maintenance team what happened and where to find it.</p></header>
-    <div class="report-layout">
-      <section class="panel form-panel">
-        <h2>Issue details</h2>
-        <form method="post" action="actions.php">
-          <input type="hidden" name="csrf" value="{{CSRF}}">
-          <input type="hidden" name="action" value="report">
-          <div class="form-grid">
-            <div class="full"><label for="report-title">Issue title</label><input class="field" id="report-title" name="title" required maxlength="160" placeholder="Example: Entrance light is out"></div>
-            <div><label for="report-category">Category</label><select class="field" id="report-category" name="category_id" required><option value="">Choose category</option>{{CATEGORIES}}</select></div>
-            <div><label for="report-location">Location</label><select class="field" id="report-location" name="location_id" required><option value="">Choose location</option>{{LOCATIONS}}</select></div>
-            <div><label for="report-priority">Priority</label><select class="field" id="report-priority" name="priority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div>
-            <div class="full"><label for="report-description">Description</label><textarea class="field" id="report-description" name="description" required maxlength="5000" placeholder="Include the exact location and when you first noticed the problem."></textarea></div>
-          </div>
-          <div class="form-footer"><button class="btn">Submit report</button><a class="btn light" href="index.php">Cancel</a></div>
-        </form>
-      </section>
-      <aside class="panel side-note">
-        <h2>Before you submit</h2>
-        <p class="muted">Check whether a neighbor has already reported the same problem. You can support an existing issue from its detail page.</p>
-        <ul><li><a href="index.php?view=all">Browse existing issues</a></li></ul>
-      </aside>
-    </div>
-  </template>
-  <template data-name="option"><option value="{{VALUE}}">{{LABEL}}</option></template>
-  <template data-name="status_option"><option value="{{VALUE}}" {{SELECTED}}>{{LABEL}}</option></template>
-  <template data-name="report_button"><a class="btn" href="index.php?view=report">+ Report an issue</a></template>
-  <template data-name="report_link"><a class="{{NAV_REPORT}}" href="index.php?view=report">Report an issue</a></template>
-  <template data-name="admin_link"><a class="{{NAV_ADMIN}}" href="index.php?view=admin">Administrator</a></template>
-  <template data-name="access_denied"><div class="panel form-panel"><h2>Access denied</h2><p class="muted">This page is for committee administrators only.</p><a class="btn light" href="index.php">Back to overview</a></div></template>
-  <template data-name="admin">
-    <header class="admin-intro"><span class="eyebrow">Committee workspace</span><h1>Administrator</h1><p class="muted">Review open reports, assignments, and deadlines.</p></header>
-    <div class="cards">
-      <div class="card"><small>Open issues</small><b>{{OPEN_COUNT}}</b></div>
-      <div class="card"><small>Need assignment</small><b>{{UNASSIGNED_COUNT}}</b></div>
-      <div class="card"><small>Overdue</small><b>{{OVERDUE_COUNT}}</b></div>
-      <div class="card"><small>Workers</small><b>{{WORKER_COUNT}}</b></div>
-    </div>
-    <section class="panel admin-list">
-      <h2 id="queue-title">Maintenance queue</h2>
-      <div class="table-window" role="region" aria-labelledby="queue-title" tabindex="0">
-        <table class="admin-table" aria-labelledby="queue-title">
-          <thead><tr><th scope="col">Issue</th><th scope="col">Location</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Worker / deadline</th><th scope="col">Action</th></tr></thead>
-          <tbody>{{ADMIN_ROWS}}</tbody>
-        </table>
-      </div>
-    </section>
-    <p class="admin-help">The original reporter verifies completed repairs from the issue page.</p>
-  </template>
-  <template data-name="admin_row"><tr><td><b>{{TITLE}}</b><small>{{TRACKING}}</small></td><td>{{LOCATION}}</td><td>{{PRIORITY}}</td><td><span class="badge {{STATUS}}">{{STATUS_LABEL}}</span><small>{{FLAG}}</small></td><td>{{WORKER}}<small>{{DUE}}</small></td><td><a href="index.php?issue={{ID}}">Open issue</a></td></tr></template>
-  <template data-name="admin_empty"><tr><td colspan="6">No open maintenance issues.</td></tr></template>
-  <template data-name="assignment_info"><br><b>Assigned to:</b> {{WORKER}} · Due {{DUE}}</template>
-  <template data-name="no_comments"><p class="muted">No comments yet.</p></template>
-  <template data-name="no_actions"><p class="muted">No actions available right now.</p></template>
-  <template data-name="no_issues"><div class="empty">No issues found.</div></template>
-  <template data-name="detail">
-    <a class="back" href="index.php">Back to issues</a>
-    <header class="detail-head">
-      <span class="eyebrow">{{TRACKING}}</span>
-      <h1>{{TITLE}}</h1>
-      <span class="badge {{STATUS}}">{{STATUS_LABEL}}</span> <span class="badge">{{PRIORITY}} priority</span>
-    </header>
-    <div class="detail-grid">
-      <article class="panel detail">
-        <p>{{DESCRIPTION}}</p>
-        <div class="info">
-          <b>Category:</b> {{CATEGORY}}<br>
-          <b>Location:</b> {{LOCATION}}<br>
-          <b>Reported by:</b> {{REPORTER}} on {{DATE}}{{ASSIGNMENT}}{{DUPLICATE_INFO}}
+
+        <div class="auth-visual-footer">
+            LAKEVIEW HOUSING SOCIETY
+            <span>·</span>
+            COMMUNITY PORTAL
         </div>
-        <nav class="detail-nav" aria-label="On this issue">
-          <a href="#progress">Progress</a><a href="#repair-costs">Repair costs</a><a href="#discussion">Discussion</a><a href="#issue-actions">Actions</a>
-        </nav>
-        <section aria-labelledby="progress"><h2 class="section-title" id="progress">Progress</h2>{{UPDATES}}{{DEADLINE_HISTORY}}{{ESCALATIONS}}</section>
-        <section aria-labelledby="repair-costs"><h2 class="section-title" id="repair-costs">Repair costs</h2>{{ESTIMATES}}</section>
-        <section class="discussion" aria-labelledby="discussion">
-          <h2 class="section-title" id="discussion">Discussion</h2>
-          {{COMMENTS}}
-          <form class="comment-form" method="post" action="actions.php">
-            <input type="hidden" name="csrf" value="{{CSRF}}">
-            <input type="hidden" name="action" value="comment">
-            <input type="hidden" name="issue_id" value="{{ID}}">
-            <label for="issue-comment">Add a comment</label>
-            <textarea class="field" id="issue-comment" name="comment" required maxlength="3000"></textarea>
-            <button class="btn">Post comment</button>
-          </form>
-        </section>
-      </article>
-      <aside class="panel action-panel" aria-labelledby="issue-actions">
-        <h2 id="issue-actions">Take action</h2>
-        {{ACTIONS}}
-      </aside>
+
     </div>
-  </template>
-  <template data-name="entry"><div class="entry"><b>{{TITLE}}</b><small>{{AUTHOR}} · {{DATE}}</small><p>{{TEXT}}</p></div></template>
-  <template data-name="support_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="support"><input type="hidden" name="issue_id" value="{{ID}}"><p class="muted">Community support: {{COUNT}}</p><button class="btn light">{{BUTTON}}</button></form></template>
-  <template data-name="assign_form"><details class="action-disclosure"><summary>Assign maintenance work</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="assign"><input type="hidden" name="issue_id" value="{{ID}}"><label for="assign-worker">Assign a worker</label><select class="field" id="assign-worker" name="worker_id" required><option value="">Choose worker</option>{{WORKERS}}</select><label for="assignment-due">Due date</label><input class="field" type="datetime-local" id="assignment-due" name="due_at" required><button class="btn">Assign</button></form></details></template>
-  <template data-name="progress_form"><details class="action-disclosure"><summary>Update repair progress</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="progress"><input type="hidden" name="issue_id" value="{{ID}}"><label for="progress-note">{{LABEL}}</label><textarea class="field" id="progress-note" name="note" required maxlength="3000" placeholder="Describe the work"></textarea><button class="btn light">Save progress</button></form></details></template>
-  <template data-name="review_form"><details class="action-disclosure"><summary>Verify the repair</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="review"><input type="hidden" name="issue_id" value="{{ID}}"><label for="review-decision">Verify the repair</label><select class="field" id="review-decision" name="decision"><option value="ACCEPT">Accept and close</option><option value="REOPEN">Request more work</option></select><textarea class="field" name="reason" aria-label="Reason for requesting more work" maxlength="500" placeholder="Reason if requesting more work"></textarea><button class="btn">Submit review</button></form></details></template>
-  <template data-name="notifications">
-    <header class="page-heading"><h1>Notifications</h1><p class="muted">Updates on assignments, repairs, and estimates.</p></header>
-    <section class="panel notification-list" aria-label="Notification history">{{NOTIFICATION_ROWS}}</section>
-  </template>
-  <template data-name="notification_row">
-    <div class="notification-row">
-      <span class="notice-icon" aria-hidden="true">&#9993;</span>
-      <div><p>{{MESSAGE}}</p><small>{{DATE}} &middot; {{STATE}}</small>{{ISSUE_LINK}}</div>
-      {{READ_BUTTON}}
+
+
+    <!-- RIGHT AUTHENTICATION SECTION -->
+
+    <div class="auth-side">
+
+        <div class="auth-mobile-brand">
+            Society<span>Care</span>
+        </div>
+
+        <div class="auth-card">
+
+            <!-- AUTH TABS -->
+
+            <div class="auth-tabs">
+
+                <button
+                    class="auth-tab active"
+                    id="loginTab"
+                    type="button">
+                    Log in
+                </button>
+
+                <button
+                    class="auth-tab"
+                    id="signupTab"
+                    type="button">
+                    Create account
+                </button>
+
+            </div>
+
+
+            <!-- LOGIN PANEL -->
+
+            <div id="loginPanel">
+
+                <div class="auth-heading">
+
+                    <span class="eyebrow">WELCOME BACK</span>
+
+                    <h2>Sign in to SocietyCare</h2>
+
+                    <p>
+                        Enter your phone number and password
+                        to access your community workspace.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm" class="auth-form">
+
+                    <label>
+                        Phone number
+
+                        <input
+                            name="identity"
+                            type="tel"
+                            required
+                            placeholder="Enter your phone number">
+                    </label>
+
+
+                    <label>
+                        Password
+
+                        <div class="password-wrap">
+
+                            <input
+                                name="password"
+                                id="loginPassword"
+                                type="password"
+                                required
+                                placeholder="Enter your password">
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                data-target="loginPassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </label>
+
+
+                    <div class="auth-options">
+
+                        <label class="remember">
+                            <input type="checkbox" checked>
+                            Remember me
+                        </label>
+
+                        <button
+                            type="button"
+                            class="auth-link"
+                            id="forgotPassword">
+                            Forgot password?
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary auth-submit"
+                        type="submit">
+
+                        Log in <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+                <p class="auth-switch">
+                    New to SocietyCare?
+
+                    <button
+                        type="button"
+                        class="auth-link"
+                        id="goSignup">
+                        Create an account
+                    </button>
+                </p>
+
+            </div>
+
+
+            <!-- REGISTRATION PANEL -->
+
+            <div id="signupPanel" hidden>
+
+                <div class="auth-heading">
+
+                    <span class="eyebrow">JOIN YOUR COMMUNITY</span>
+
+                    <h2>Create your account</h2>
+
+                    <p>
+                        Register as a resident to access
+                        your SocietyCare community portal.
+                    </p>
+
+                </div>
+
+
+                <form id="signupForm" class="auth-form">
+
+                    <label>
+                        Full name
+
+                        <input
+                            name="name"
+                            required
+                            maxlength="100"
+                            placeholder="Your full name">
+                    </label>
+
+
+                    <div class="form-row">
+
+                        <label>
+                            Phone number
+
+                            <input
+                                name="phone"
+                                type="tel"
+                                required
+                                placeholder="01XXXXXXXXX">
+                        </label>
+
+                        <label>
+                            House / flat
+
+                            <input
+                                name="flat"
+                                required
+                                placeholder="e.g. A-302">
+                        </label>
+
+                    </div>
+
+
+                    <label>
+                        Create password
+
+                        <div class="password-wrap">
+
+                            <input
+                                name="password"
+                                id="signupPassword"
+                                type="password"
+                                minlength="6"
+                                required
+                                placeholder="At least 6 characters">
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                data-target="signupPassword">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- Public registration is restricted to residents -->
+
+                    <label>
+                        Account type
+
+                        <input
+                            type="text"
+                            value="Resident"
+                            readonly
+                            aria-readonly="true">
+                    </label>
+
+
+                    <button
+                        class="btn btn-primary auth-submit"
+                        type="submit">
+
+                        Create account <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+                <p class="auth-switch">
+                    Already have an account?
+
+                    <button
+                        type="button"
+                        class="auth-link"
+                        id="goLogin">
+                        Log in
+                    </button>
+
+                </p>
+
+            </div>
+
+
+            <p class="auth-legal">
+                By continuing, you agree to the SocietyCare
+                community guidelines.
+            </p>
+
+        </div>
+
     </div>
-  </template>
-  <template data-name="notification_read_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="notification_read"><input type="hidden" name="notification_id" value="{{ID}}"><button class="btn light">Mark read</button></form></template>
-  <template data-name="notification_issue_link"><a href="index.php?issue={{ID}}">View issue</a></template>
-  <template data-name="no_notifications"><div class="empty">No notifications yet.</div></template>
-  <template data-name="duplicate_info"><br><b>Duplicate of:</b> <a href="index.php?issue={{ID}}">{{TRACKING}}</a></template>
-  <template data-name="duplicate_form"><details class="action-disclosure"><summary>Link a duplicate report</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="duplicate"><input type="hidden" name="issue_id" value="{{ID}}"><label for="duplicate-original">Link duplicate report</label><select class="field" id="duplicate-original" name="original_id" required><option value="">Choose original issue</option>{{ORIGINAL_OPTIONS}}</select><button class="btn light">Link duplicate</button></form></details></template>
-  <template data-name="deadline_form"><details class="action-disclosure"><summary>Extend the deadline</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="deadline"><input type="hidden" name="issue_id" value="{{ID}}"><label for="extended-due">Extend deadline</label><input class="field" type="datetime-local" id="extended-due" name="new_due_at" required><input class="field" name="reason" aria-label="Reason for extending the deadline" required maxlength="500" placeholder="Reason"><button class="btn light">Extend deadline</button></form></details></template>
-  <template data-name="escalate_form"><details class="action-disclosure"><summary>Escalate overdue work</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="escalate"><input type="hidden" name="issue_id" value="{{ID}}"><label for="escalation-note">Escalate overdue work</label><input class="field" id="escalation-note" name="note" required maxlength="500" placeholder="Why is this urgent?"><button class="btn red">Escalate</button></form></details></template>
-  <template data-name="estimate_form"><details class="action-disclosure"><summary>Submit a repair estimate</summary><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="estimate"><input type="hidden" name="issue_id" value="{{ID}}"><label for="estimate-purpose">Submit repair estimate</label><input class="field" id="estimate-purpose" name="purpose" required maxlength="255" placeholder="Purpose"><small>Item / quantity / unit cost (৳). Fill at least one row.</small><div class="form-line"><input class="field" name="line_description[]" aria-label="Item 1 description" placeholder="Item 1"><input class="field" type="number" name="quantity[]" aria-label="Item 1 quantity" min="0.01" step="0.01" placeholder="Qty"><input class="field" type="number" name="unit_cost[]" aria-label="Item 1 unit cost in taka" min="0" step="0.01" placeholder="Cost"></div><div class="form-line"><input class="field" name="line_description[]" aria-label="Item 2 description" placeholder="Item 2"><input class="field" type="number" name="quantity[]" aria-label="Item 2 quantity" min="0.01" step="0.01" placeholder="Qty"><input class="field" type="number" name="unit_cost[]" aria-label="Item 2 unit cost in taka" min="0" step="0.01" placeholder="Cost"></div><div class="form-line"><input class="field" name="line_description[]" aria-label="Item 3 description" placeholder="Item 3"><input class="field" type="number" name="quantity[]" aria-label="Item 3 quantity" min="0.01" step="0.01" placeholder="Qty"><input class="field" type="number" name="unit_cost[]" aria-label="Item 3 unit cost in taka" min="0" step="0.01" placeholder="Cost"></div><button class="btn light">Submit estimate</button></form></details></template>
-  <template data-name="estimate_card"><div class="workflow-box"><h4>{{PURPOSE}}</h4><small>Submitted by {{AUTHOR}} · {{DATE}}</small>{{LINE_ROWS}}<p><b>Estimated total: ৳{{TOTAL}}</b> · {{OUTCOME}}</p>{{REASON}}{{EXPENSES}}{{DECISION_FORM}}{{EXPENSE_FORM}}</div></template>
-  <template data-name="cost_row"><div class="cost-row"><span>{{DESCRIPTION}} × {{QUANTITY}}</span><b>৳{{AMOUNT}}</b></div></template>
-  <template data-name="expense_row"><div class="cost-row"><span>Spent: {{DESCRIPTION}} · {{DATE}}</span><b>৳{{AMOUNT}}</b></div></template>
-  <template data-name="estimate_decision_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="estimate_decision"><input type="hidden" name="issue_id" value="{{ISSUE_ID}}"><input type="hidden" name="estimate_id" value="{{ESTIMATE_ID}}"><label for="decision-{{ESTIMATE_ID}}">Committee decision</label><select class="field" id="decision-{{ESTIMATE_ID}}" name="outcome"><option value="APPROVED">Approve</option><option value="REJECTED">Reject</option></select><input class="field" name="reason" aria-label="Reason for the committee decision" maxlength="500" placeholder="Reason (required for rejection)"><button class="btn light">Save decision</button></form></template>
-  <template data-name="expense_form"><form method="post" action="actions.php"><input type="hidden" name="csrf" value="{{CSRF}}"><input type="hidden" name="action" value="expense"><input type="hidden" name="issue_id" value="{{ISSUE_ID}}"><input type="hidden" name="estimate_id" value="{{ESTIMATE_ID}}"><label for="expense-description-{{ESTIMATE_ID}}">Record actual expense</label><input class="field" id="expense-description-{{ESTIMATE_ID}}" name="description" required maxlength="255" placeholder="Description"><input class="field" type="number" name="amount" aria-label="Expense amount in taka" min="0.01" step="0.01" required placeholder="Amount (৳)"><input class="field" type="date" name="spent_on" aria-label="Date spent" required><button class="btn light">Save expense</button></form></template>
-  <template data-name="no_estimates"><p class="muted">No repair estimates yet.</p></template>
+
+</section>
+
+
+<!-- NOTIFICATION -->
+
+<div class="toast" id="toast" role="status"></div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="auth.js"></script>
+
 </body>
 </html>

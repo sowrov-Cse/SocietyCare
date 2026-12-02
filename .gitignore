@@ -1,0 +1,18 @@
+
+# Database credentials
+db.php
+
+# Testing files
+test_db.php
+
+# Backup files
+dashboard-backup.php
+
+# Local environment
+.env
+.env.*
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
