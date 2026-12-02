@@ -21,29 +21,28 @@ fieldset:disabled :is(.field,.btn) { opacity: .7; cursor: not-allowed; }
 </head>
 <body class="template-page">
 
-    <div class="app-shell">
+    <div class="workspace">
       <a class="skip-link" href="#main-content">Skip to content</a>
-      <aside class="sidebar" id="workspace-menu">
-        <a class="brand" href="community.html"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
-        <div class="workspace-label">Community workspace</div>
-        <nav class="nav" aria-label="Main navigation">
-          <a class="nav-link " href="community.html">Overview</a>
-          <a class="nav-link active" href="issues.html">All issues</a>
-          <a class="nav-link " href="my-reports.html">My reports</a>
-          <a class="nav-link " href="report.html">Report an issue</a><a class="nav-link " href="administrator.html">Administrator</a>
-          <a class="nav-link " href="notifications.html">Notifications (1)</a>
-        </nav>
-        <div class="sidebar-bottom profile">
-          <div class="profile-info"><strong>Demo workspace</strong><span>Resident</span></div>
-          <a class="signout" href="index.html">Choose another role</a>
+      <header class="workspace-header">
+        <div class="workspace-header-inner">
+          <a class="brand" href="community.html"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
+          <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false" hidden>Menu</button>
+          <div class="workspace-menu" id="workspace-menu">
+            <nav class="workspace-nav" aria-label="Main navigation">
+              <a class="nav-link " href="community.html">Overview</a>
+              <a class="nav-link active" aria-current="location" href="issues.html">All issues</a>
+              <a class="nav-link " href="my-reports.html">My reports</a>
+              <a class="nav-link " href="report.html">Report an issue</a><a class="nav-link " href="administrator.html">Administrator</a>
+              <a class="nav-link " href="notifications.html">Notifications (1)</a>
+            </nav>
+            <div class="workspace-account">
+              <div class="workspace-profile"><strong>Demo workspace</strong><span>Resident</span></div>
+              <a class="signout" href="index.html">Choose another role</a>
+            </div>
+          </div>
         </div>
-      </aside>
-      <div class="template-workspace">
-        <header class="topbar">
-          <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false">Menu</button>
-          <strong>SocietyCare</strong>
-        </header>
-        <aside class="demo-banner"><p><strong>Public preview</strong> · Fictional records. <a href="index.html">Choose a demo role</a></p></aside><main class="main" id="main-content" tabindex="-1"><div class="page-content">
+      </header>
+      <aside class="demo-banner"><p><strong>Public preview</strong> · Fictional records.</p></aside><main class="main" id="main-content" tabindex="-1"><div class="page-content">
     <header class="page-heading">
       <div><h1>All issues</h1><p>Track maintenance requests and repairs in your community.</p></div>
       <a class="btn" href="report.html">+ Report an issue</a>
@@ -78,8 +77,7 @@ fieldset:disabled :is(.field,.btn) { opacity: .7; cursor: not-allowed; }
   </div>
     </section>
   </div></main>
-        <footer class="site-footer">SocietyCare · Community maintenance</footer>
-      </div>
+      <footer class="site-footer">SocietyCare · Community maintenance</footer>
     </div>
 
 </body>

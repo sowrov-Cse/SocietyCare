@@ -56,35 +56,33 @@
     <p>Already registered? <a href="index.php">Sign in</a></p>
   </template>
   <template data-name="app">
-    <div class="app-shell">
+    <div class="workspace">
       <a class="skip-link" href="#main-content">Skip to content</a>
-      <aside class="sidebar" id="workspace-menu">
-        <a class="brand" href="index.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
-        <div class="workspace-label">Community workspace</div>
-        <nav class="nav" aria-label="Main navigation">
-          <a class="nav-link {{NAV_OVERVIEW}}" href="index.php">Overview</a>
-          <a class="nav-link {{NAV_ALL}}" href="index.php?view=all">All issues</a>
-          <a class="nav-link {{NAV_MINE}}" href="index.php?view=mine">{{MINE_LABEL}}</a>
-          {{REPORT_LINK}}{{ADMIN_LINK}}
-          <a class="nav-link {{NAV_NOTIFICATIONS}}" href="index.php?view=notifications">Notifications {{UNREAD_COUNT}}</a>
-        </nav>
-        <div class="sidebar-bottom profile">
-          <div class="profile-info"><strong>{{USER_NAME}}</strong><span>{{ROLE}}</span></div>
-          <form method="post" action="actions.php">
-            <input type="hidden" name="csrf" value="{{CSRF}}">
-            <input type="hidden" name="action" value="logout">
-            <button class="signout">Sign out</button>
-          </form>
+      <header class="workspace-header">
+        <div class="workspace-header-inner">
+          <a class="brand" href="index.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
+          <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false" hidden>Menu</button>
+          <div class="workspace-menu" id="workspace-menu">
+            <nav class="workspace-nav" aria-label="Main navigation">
+              <a class="nav-link {{NAV_OVERVIEW}}" href="index.php">Overview</a>
+              <a class="nav-link {{NAV_ALL}}" href="index.php?view=all">All issues</a>
+              <a class="nav-link {{NAV_MINE}}" href="index.php?view=mine">{{MINE_LABEL}}</a>
+              {{REPORT_LINK}}{{ADMIN_LINK}}
+              <a class="nav-link {{NAV_NOTIFICATIONS}}" href="index.php?view=notifications">Notifications {{UNREAD_COUNT}}</a>
+            </nav>
+            <div class="workspace-account">
+              <div class="workspace-profile"><strong>{{USER_NAME}}</strong><span>{{ROLE}}</span></div>
+              <form method="post" action="actions.php">
+                <input type="hidden" name="csrf" value="{{CSRF}}">
+                <input type="hidden" name="action" value="logout">
+                <button class="signout">Sign out</button>
+              </form>
+            </div>
+          </div>
         </div>
-      </aside>
-      <div class="template-workspace">
-        <header class="topbar">
-          <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false">Menu</button>
-          <strong>SocietyCare</strong>
-        </header>
-        <main class="main" id="main-content" tabindex="-1"><div class="page-content">{{FLASH}}{{CONTENT}}</div></main>
-        <footer class="site-footer">SocietyCare · Community maintenance</footer>
-      </div>
+      </header>
+      <main class="main" id="main-content" tabindex="-1"><div class="page-content">{{FLASH}}{{CONTENT}}</div></main>
+      <footer class="site-footer">SocietyCare · Community maintenance</footer>
     </div>
   </template>
   <template data-name="flash"><div class="flash {{ERROR}}" role="status">{{MESSAGE}}</div></template>

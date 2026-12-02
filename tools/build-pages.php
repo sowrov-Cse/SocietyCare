@@ -77,8 +77,7 @@ CSS;
 
 function application(string $active, string $content): string
 {
-    $banner = '<aside class="demo-banner"><p><strong>Public preview</strong> · Fictional records. '
-        . '<a href="index.html">Choose a demo role</a></p></aside>';
+    $banner = '<aside class="demo-banner"><p><strong>Public preview</strong> · Fictional records.</p></aside>';
     $body = render('app', [
         'NAV_OVERVIEW' => $active === 'home' ? 'active' : '',
         'NAV_ALL' => $active === 'all' ? 'active' : '',
@@ -93,6 +92,7 @@ function application(string $active, string $content): string
     ]);
     $body = preg_replace('~<form method="post" action="actions.php">.*?</form>~s',
         '<a class="signout" href="index.html">Choose another role</a>', $body, 1);
+    $body = str_replace('class="nav-link active"', 'class="nav-link active" aria-current="location"', $body);
     return str_replace('<main class="main"', $banner . '<main class="main"', $body);
 }
 
