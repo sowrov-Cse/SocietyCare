@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#13253A">
   <title>Registration preview | SocietyCare</title>
-  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=dark-mode">
   <script src="navigation.js" defer></script>
-  <style>.demo-banner { background: #dcebd9; border-bottom: 1px solid var(--line); }
+  <style>.demo-banner { border-bottom: 1px solid var(--line); }
 .demo-banner p { width: min(100% - 1.5rem, 82rem); margin-inline: auto; padding-block: .65rem; color: var(--accent-deep); font-size: .875rem; }
 .demo-banner a, .preview-links a { text-decoration: underline; text-underline-offset: .2em; }
 .preview-links { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0 0; }
@@ -26,7 +27,10 @@ fieldset:disabled :is(.field,.btn) { opacity: .7; cursor: not-allowed; }
         <a class="brand" href="community.html"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
         <div><p class="auth-display">Community maintenance</p><p>Report maintenance issues and follow repairs in your community.</p></div>
       </div>
-      <div class="auth-right"><div class="auth-box"><div class="flash " role="status">Public preview. Account forms are disabled here.</div>
+      <div class="auth-right">
+        <div class="auth-box">
+          <button class="theme-toggle auth-theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
+          <div class="flash " role="status">Public preview. Account forms are disabled here.</div>
     <h1>Create an account</h1>
     <p class="muted">Enter your contact details and flat number.</p>
     <form><fieldset disabled>
@@ -38,7 +42,9 @@ fieldset:disabled :is(.field,.btn) { opacity: .7; cursor: not-allowed; }
       <div><label for="register-password">Password</label><input class="field" id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-help"><small class="muted" id="password-help">Use at least 8 characters.</small></div>
       <button class="btn">Create account</button>
     </fieldset></form><div class="preview-links"><a class="btn" href="index.html">Choose a demo role</a><a href="sign-in.html">Sign-in preview</a></div>
-  </div></div>
+
+        </div>
+      </div>
     </main>
 
 </body>

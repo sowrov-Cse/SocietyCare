@@ -52,7 +52,7 @@ function writePage(string $name, string $title, string $body): void
     ];
     $body = strtr($body, $paths);
     $extraStyles = <<<'CSS'
-.demo-banner { background: #dcebd9; border-bottom: 1px solid var(--line); }
+.demo-banner { border-bottom: 1px solid var(--line); }
 .demo-banner p { width: min(100% - 1.5rem, 82rem); margin-inline: auto; padding-block: .65rem; color: var(--accent-deep); font-size: .875rem; }
 .demo-banner a, .preview-links a { text-decoration: underline; text-underline-offset: .2em; }
 .preview-links { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1rem 0 0; }

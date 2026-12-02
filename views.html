@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#13253A">
   <title>SocietyCare</title>
-  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css?v=dark-mode">
   <script src="navigation.js" defer></script>
   <style></style>
 </head>
@@ -17,7 +18,12 @@
         <a class="brand" href="index.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
         <div><p class="auth-display">Community maintenance</p><p>Report maintenance issues and follow repairs in your community.</p></div>
       </div>
-      <div class="auth-right"><div class="auth-box">{{FLASH}}{{FORM}}</div></div>
+      <div class="auth-right">
+        <div class="auth-box">
+          <button class="theme-toggle auth-theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
+          {{FLASH}}{{FORM}}
+        </div>
+      </div>
     </main>
   </template>
   <template data-name="login">
@@ -61,7 +67,10 @@
       <header class="workspace-header">
         <div class="workspace-header-inner">
           <a class="brand" href="index.php"><span class="logo-mark" aria-hidden="true"></span>SocietyCare</a>
-          <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false" hidden>Menu</button>
+          <div class="workspace-controls">
+            <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>Dark mode</button>
+            <button class="mobile-menu" type="button" data-menu-toggle aria-controls="workspace-menu" aria-expanded="false" hidden>Menu</button>
+          </div>
           <div class="workspace-menu" id="workspace-menu">
             <nav class="workspace-nav" aria-label="Main navigation">
               <a class="nav-link {{NAV_OVERVIEW}}" href="index.php">Overview</a>
