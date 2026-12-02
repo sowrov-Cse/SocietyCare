@@ -78,6 +78,12 @@ CSS;
 function application(string $active, string $content): string
 {
     $banner = '<aside class="demo-banner"><p><strong>Public preview</strong> · Fictional records.</p></aside>';
+    [$roleKey, $roleLabel] = match ($active) {
+        'admin' => ['committee', 'Committee'],
+        'worker' => ['worker', 'Maintenance worker'],
+        'mine', 'report' => ['resident', 'Resident'],
+        default => ['', 'Guest'],
+    };
     $body = render('app', [
         'NAV_OVERVIEW' => $active === 'home' ? 'active' : '',
         'NAV_ALL' => $active === 'all' ? 'active' : '',
@@ -86,8 +92,8 @@ function application(string $active, string $content): string
         'REPORT_LINK' => render('report_link', ['NAV_REPORT' => $active === 'report' ? 'active' : '']),
         'ADMIN_LINK' => render('admin_link', ['NAV_ADMIN' => $active === 'admin' ? 'active' : '']),
         'NAV_NOTIFICATIONS' => $active === 'notifications' ? 'active' : '',
-        'UNREAD_COUNT' => '(1)', 'USER_NAME' => 'Demo workspace',
-        'ROLE' => $active === 'worker' ? 'Maintenance worker' : ($active === 'admin' ? 'Committee' : 'Resident'),
+        'UNREAD_COUNT' => '(1)', 'USER_NAME' => 'Demo role',
+        'DEMO_ROLE' => $roleKey, 'ROLE' => $roleLabel,
         'CSRF' => '', 'FLASH' => '', 'CONTENT' => $content,
     ]);
     $body = preg_replace('~<form method="post" action="actions.php">.*?</form>~s',

@@ -1,44 +1,50 @@
 (() => {
     const storageKey = 'societycare-theme';
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-    let preference;
+    let theme = 'light';
+    let toggle;
 
-    try {
-        preference = localStorage.getItem(storageKey);
-    } catch {
-        // The theme can still be changed for this page when storage is unavailable.
+    function readSavedTheme() {
+        try {
+            theme = localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light';
+        } catch {
+            // Keep the current theme when storage is inaccessible.
+        }
     }
 
     function applyTheme() {
-        const theme = preference === 'light' || preference === 'dark'
-            ? preference
-            : (systemTheme.matches ? 'dark' : 'light');
-
         document.documentElement.dataset.theme = theme;
-        document.querySelector('[data-theme-toggle]')?.setAttribute('aria-pressed', String(theme === 'dark'));
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101a29' : '#13253a');
+        const isDark = theme === 'dark';
+        toggle?.setAttribute('aria-checked', String(isDark));
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#1e1917' : '#bce8ff');
     }
 
+    readSavedTheme();
     applyTheme();
-    systemTheme.addEventListener('change', applyTheme);
 
     window.addEventListener('storage', event => {
         if (event.key === storageKey || event.key === null) {
-            preference = event.newValue;
+            readSavedTheme();
+            applyTheme();
+        }
+    });
+
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            readSavedTheme();
             applyTheme();
         }
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-        const toggle = document.querySelector('[data-theme-toggle]');
+        toggle = document.querySelector('[data-theme-switch]');
         if (!toggle) return;
 
         applyTheme();
         toggle.hidden = false;
         toggle.addEventListener('click', () => {
-            preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            theme = theme === 'dark' ? 'light' : 'dark';
             try {
-                localStorage.setItem(storageKey, preference);
+                localStorage.setItem(storageKey, theme);
             } catch {
                 // Keep the current page preference even when saving fails.
             }

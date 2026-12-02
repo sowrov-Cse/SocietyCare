@@ -24,3 +24,44 @@ if (menuToggle) {
         }
     });
 }
+
+const demoRoleLabel = document.querySelector('[data-demo-role]');
+
+if (demoRoleLabel) {
+    const storageKey = 'societycare-demo-role';
+    const roleLabels = new Map([
+        ['resident', 'Resident'],
+        ['committee', 'Committee'],
+        ['worker', 'Maintenance worker'],
+    ]);
+
+    function syncDemoRole() {
+        const url = new URL(window.location.href);
+        const requested = url.searchParams.get('role');
+        let selected = requested;
+
+        if (!roleLabels.has(selected)) {
+            try {
+                selected = sessionStorage.getItem(storageKey);
+            } catch {
+                // Use the page's default when session storage is unavailable.
+            }
+        }
+        if (!roleLabels.has(selected)) selected = demoRoleLabel.dataset.demoRole;
+        if (!roleLabels.has(selected)) return;
+
+        demoRoleLabel.textContent = roleLabels.get(selected);
+        try {
+            sessionStorage.setItem(storageKey, selected);
+            if (roleLabels.has(requested)) {
+                url.searchParams.delete('role');
+                history.replaceState(history.state, '', url);
+            }
+        } catch {
+            // Keep the requested role in the URL if it could not be saved.
+        }
+    }
+
+    window.addEventListener('pageshow', syncDemoRole);
+    syncDemoRole();
+}
