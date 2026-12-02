@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -49,18 +48,19 @@ if (!is_array($data)) {
     exit;
 }
 
-$title = trim($data["title"] ?? "");
-$description = trim($data["description"] ?? "");
+$title = $data["title"] ?? "";
+$description = $data["description"] ?? "";
 $categoryId = filter_var($data["category_id"] ?? null, FILTER_VALIDATE_INT);
 $locationId = filter_var($data["location_id"] ?? null, FILTER_VALIDATE_INT);
-$priority = strtoupper(trim($data["priority"] ?? ""));
+$priority = $data["priority"] ?? "";
+$priority = is_string($priority) ? strtoupper(trim($priority)) : "";
 
 $userId = (int) $_SESSION["user_id"];
 
 // Validate information
 if (
-    $title === "" ||
-    $description === "" ||
+    !is_string($title) || trim($title) === "" ||
+    !is_string($description) || trim($description) === "" ||
     !$categoryId ||
     !$locationId ||
     !in_array($priority, ["LOW", "MEDIUM", "HIGH", "URGENT"], true)
@@ -72,6 +72,9 @@ if (
     ]);
     exit;
 }
+
+$title = trim($title);
+$description = trim($description);
 
 if (strlen($title) > 160) {
     http_response_code(400);
@@ -95,7 +98,7 @@ try {
     $checkCategory->execute();
 
     if ($checkCategory->get_result()->num_rows === 0) {
-        throw new Exception("Invalid issue category.");
+        throw new InvalidArgumentException("Invalid issue category.");
     }
 
     $checkCategory->close();
@@ -111,7 +114,7 @@ try {
     $checkLocation->execute();
 
     if ($checkLocation->get_result()->num_rows === 0) {
-        throw new Exception("Invalid location.");
+        throw new InvalidArgumentException("Invalid location.");
     }
 
     $checkLocation->close();
@@ -184,6 +187,14 @@ try {
         "success" => true,
         "message" => "Issue submitted successfully!",
         "tracking_no" => $trackingNumber
+    ]);
+
+} catch (InvalidArgumentException $e) {
+
+    http_response_code(400);
+    echo json_encode([
+        "success" => false,
+        "message" => $e->getMessage()
     ]);
 
 } catch (Throwable $e) {

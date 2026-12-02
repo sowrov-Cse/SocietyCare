@@ -290,7 +290,7 @@ function statusLabel($status) {
 
 <!-- REPORT AN ISSUE FORM -->
 
-<article class="panel" id="report" style="margin-bottom: 24px;">
+<article class="panel report-panel" id="report">
 
     <div class="panel-heading">
         <div>
@@ -299,7 +299,7 @@ function statusLabel($status) {
         </div>
     </div>
 
-    <form id="reportIssueForm" style="padding: 24px;">
+    <form class="report-form" id="reportIssueForm">
 
         <div class="form-group">
             <label for="issueTitle">Issue Title</label>
@@ -324,51 +324,55 @@ function statusLabel($status) {
             ></textarea>
         </div>
 
-        <div class="form-group">
-            <label for="issueCategory">Category</label>
-            <select id="issueCategory" name="category_id" required>
-                <option value="">Select category</option>
+        <div class="report-form-details">
+            <div class="form-group">
+                <label for="issueCategory">Category</label>
+                <select id="issueCategory" name="category_id" required>
+                    <option value="">Select category</option>
 
-                <?php while ($category = $categories->fetch_assoc()): ?>
-                    <option value="<?= (int)$category['category_id'] ?>">
-                        <?= e($category['category_name']) ?>
-                    </option>
-                <?php endwhile; ?>
+                    <?php while ($category = $categories->fetch_assoc()): ?>
+                        <option value="<?= (int)$category['category_id'] ?>">
+                            <?= e($category['category_name']) ?>
+                        </option>
+                    <?php endwhile; ?>
 
-            </select>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="issueLocation">Location</label>
+                <select id="issueLocation" name="location_id" required>
+                    <option value="">Select location</option>
+
+                    <?php while ($location = $locations->fetch_assoc()): ?>
+                        <option value="<?= (int)$location['location_id'] ?>">
+                            <?= e($location['block_name']) ?>
+                            -
+                            <?= e($location['road_name']) ?>
+                        </option>
+                    <?php endwhile; ?>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="issuePriority">Priority</label>
+                <select id="issuePriority" name="priority" required>
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM" selected>Medium</option>
+                    <option value="HIGH">High</option>
+                    <option value="URGENT">Urgent</option>
+                </select>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="issueLocation">Location</label>
-            <select id="issueLocation" name="location_id" required>
-                <option value="">Select location</option>
+        <div class="report-form-actions">
+            <button type="submit" class="btn btn-primary" id="submitIssueBtn">
+                Submit Complaint →
+            </button>
 
-                <?php while ($location = $locations->fetch_assoc()): ?>
-                    <option value="<?= (int)$location['location_id'] ?>">
-                        <?= e($location['block_name']) ?>
-                        -
-                        <?= e($location['road_name']) ?>
-                    </option>
-                <?php endwhile; ?>
-
-            </select>
+            <p id="issueFormMessage" role="status"></p>
         </div>
-
-        <div class="form-group">
-            <label for="issuePriority">Priority</label>
-            <select id="issuePriority" name="priority" required>
-                <option value="LOW">Low</option>
-                <option value="MEDIUM" selected>Medium</option>
-                <option value="HIGH">High</option>
-                <option value="URGENT">Urgent</option>
-            </select>
-        </div>
-
-        <button type="submit" class="btn btn-primary" id="submitIssueBtn">
-            Submit Complaint →
-        </button>
-
-        <p id="issueFormMessage" role="status"></p>
 
     </form>
 

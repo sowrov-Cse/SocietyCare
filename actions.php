@@ -2,6 +2,12 @@
 declare(strict_types=1);
 require __DIR__ . '/db.php';
 
+// The standalone dashboard pages use their own endpoints.
+if (!function_exists('csrf')) {
+    http_response_code(410);
+    exit('Use the current SocietyCare sign-in page.');
+}
+
 function back(string $message, bool $error = false, int $issueId = 0): never
 {
     $_SESSION['flash'] = $message;

@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -34,21 +33,25 @@ if (!is_array($data)) {
 }
 
 // Read registration details
-$name = trim($data["name"] ?? "");
-$phone = trim($data["phone"] ?? "");
-$flat = trim($data["flat"] ?? "");
+$name = $data["name"] ?? "";
+$phone = $data["phone"] ?? "";
+$flat = $data["flat"] ?? "";
 $password = $data["password"] ?? "";
 
 // Validate fields
 if (
-    $name === "" ||
-    $phone === "" ||
-    $flat === "" ||
+    !is_string($name) || trim($name) === "" ||
+    !is_string($phone) || trim($phone) === "" ||
+    !is_string($flat) || trim($flat) === "" ||
     !is_string($password) ||
     strlen($password) < 6
 ) {
     respond(false, "Please provide valid registration details.", 400);
 }
+
+$name = trim($name);
+$phone = trim($phone);
+$flat = trim($flat);
 
 try {
 

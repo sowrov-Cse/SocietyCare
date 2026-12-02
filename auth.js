@@ -328,13 +328,16 @@ on('#forgotPassword', 'click', () => {
 });
 
 // ==================================
-// DEMO LOGIN (OPTIONAL)
+// DEMO LOGIN
 // ==================================
 
-on('#demoLogin', 'click', () => {
+$$('[data-demo-phone]').forEach(button => {
+    button.addEventListener('click', () => {
+        const loginForm = $('#loginForm');
+        if (!loginForm) return;
 
-    showToast(
-        'Please use a registered account.'
-    );
-
+        loginForm.elements.identity.value = button.dataset.demoPhone;
+        loginForm.elements.password.value = 'Demo@12345';
+        loginForm.requestSubmit();
+    });
 });

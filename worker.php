@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -25,9 +24,9 @@ $messageType = "success";
 // Handle task progress updates
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $assignmentId = (int) ($_POST["assignment_id"] ?? 0);
+    $assignmentId = filter_input(INPUT_POST, "assignment_id", FILTER_VALIDATE_INT);
     $newStatus = $_POST["status"] ?? "";
-    $note = trim($_POST["note"] ?? "");
+    $note = $_POST["note"] ?? "";
 
     $allowedTransitions = [
         "IN_PROGRESS" => "ASSIGNED",
@@ -35,13 +34,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ];
 
     if (
-        !isset($allowedTransitions[$newStatus]) ||
-        $assignmentId <= 0
+        !is_string($newStatus) || !isset($allowedTransitions[$newStatus]) ||
+        !is_int($assignmentId) || $assignmentId <= 0 ||
+        !is_string($note)
     ) {
         $message = "Invalid task update.";
         $messageType = "error";
 
     } else {
+
+        $note = trim($note);
 
         try {
             $conn->begin_transaction();
@@ -355,9 +357,15 @@ button, input, textarea, select {
     align-items: center;
 }
 
-.topbar span {
-    color: var(--muted);
+.logout-link {
+    color: #ffac8f;
     font-size: 13px;
+    white-space: nowrap;
+}
+
+.logout-link:hover,
+.logout-link:focus-visible {
+    color: var(--text);
 }
 
 .eyebrow {
@@ -656,7 +664,7 @@ td small {
 
     <div class="topbar">
         <strong>Maintenance Workspace</strong>
-        <span>SocietyCare · Worker Portal</span>
+        <a class="logout-link" href="logout.php">Log out</a>
     </div>
 
 

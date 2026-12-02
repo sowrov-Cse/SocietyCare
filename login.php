@@ -1,4 +1,3 @@
-
 <?php
 
 session_start();
@@ -17,10 +16,10 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
 
 $data = json_decode(file_get_contents("php://input"), true);
 
-$phone = trim($data["phone"] ?? "");
+$phone = $data["phone"] ?? "";
 $password = $data["password"] ?? "";
 
-if ($phone === "" || $password === "") {
+if (!is_string($phone) || trim($phone) === "" || !is_string($password) || $password === "") {
     http_response_code(400);
     echo json_encode([
         "success" => false,
@@ -28,6 +27,8 @@ if ($phone === "" || $password === "") {
     ]);
     exit;
 }
+
+$phone = trim($phone);
 
 // Find account
 $stmt = $conn->prepare("

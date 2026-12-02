@@ -1,11 +1,18 @@
 <?php
 declare(strict_types=1);
-require __DIR__ . '/db.php';
 
 // All page markup and CSS live in index.html. This file only loads data and
 // fills the HTML placeholders before sending the page to the browser.
 $html = file_get_contents(__DIR__ . '/index.html');
 if ($html === false) exit('Missing index.html');
+
+// The current sign-in page is standalone and uses login.php for authentication.
+if (!str_contains($html, '<template data-name="guest">')) {
+    header('Location: index.html');
+    exit;
+}
+
+require __DIR__ . '/db.php';
 
 function template(string $name, array $values = []): string
 {
