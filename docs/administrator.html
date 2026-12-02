@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#bce8ff">
   <title>Administrator | SocietyCare</title>
   <script src="theme.js?v=theme-switch"></script>
-  <link rel="stylesheet" href="style.css?v=theme-switch">
+  <link rel="stylesheet" href="style.css?v=responsive">
   <script src="navigation.js?v=demo-role" defer></script>
   <style>.demo-banner { border-bottom: 1px solid var(--line); }
 .demo-banner p { width: min(100% - 1.5rem, 82rem); margin-inline: auto; padding-block: .65rem; color: var(--accent-deep); font-size: .875rem; }
@@ -58,9 +58,27 @@ fieldset:disabled :is(.field,.btn) { opacity: .7; cursor: not-allowed; }
     <section class="panel admin-list">
       <h2 id="queue-title">Maintenance queue</h2>
       <div class="table-window" role="region" aria-labelledby="queue-title" tabindex="0">
-        <table class="admin-table" aria-labelledby="queue-title">
-          <thead><tr><th scope="col">Issue</th><th scope="col">Location</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Worker / deadline</th><th scope="col">Action</th></tr></thead>
-          <tbody><tr><td><b>Entrance light is out</b><small>SC-2026-002</small></td><td>Block B</td><td>High</td><td><span class="badge IN_PROGRESS">In Progress</span><small>Overdue</small></td><td>Rafiq Hasan<small>Due 08 Nov 2026</small></td><td><a href="issue-2.html">Open issue</a></td></tr></tbody>
+        <table class="admin-table" aria-labelledby="queue-title" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Issue</th>
+              <th role="columnheader" scope="col">Location</th>
+              <th role="columnheader" scope="col">Priority</th>
+              <th role="columnheader" scope="col">Status</th>
+              <th role="columnheader" scope="col">Worker / deadline</th>
+              <th role="columnheader" scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+    <tr role="row">
+      <td class="admin-issue" role="cell"><b>Entrance light is out</b><small>SC-2026-002</small></td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Location</span>Block B</td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Priority</span>High</td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Status</span><span class="badge IN_PROGRESS">In Progress</span><small>Overdue</small></td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Worker / deadline</span>Rafiq Hasan<small>Due 08 Nov 2026</small></td>
+      <td class="admin-action" role="cell"><a href="issue-2.html">Open issue</a></td>
+    </tr>
+  </tbody>
         </table>
       </div>
     </section>

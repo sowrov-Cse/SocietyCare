@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#bce8ff">
   <title>Report an issue | SocietyCare</title>
   <script src="theme.js?v=theme-switch"></script>
-  <link rel="stylesheet" href="style.css?v=theme-switch">
+  <link rel="stylesheet" href="style.css?v=responsive">
   <script src="navigation.js?v=demo-role" defer></script>
   <style>.demo-banner { border-bottom: 1px solid var(--line); }
 .demo-banner p { width: min(100% - 1.5rem, 82rem); margin-inline: auto; padding-block: .65rem; color: var(--accent-deep); font-size: .875rem; }
@@ -61,7 +61,7 @@ fieldset:disabled :is(.field,.btn) { opacity: .7; cursor: not-allowed; }
             <div><label for="report-category">Category</label><select class="field" id="report-category" required><option value="">Choose category</option><option value="electrical">Electrical</option><option value="plumbing">Plumbing</option></select></div>
             <div><label for="report-location">Location</label><select class="field" id="report-location" required><option value="">Choose location</option><option value="a">Block A</option><option value="b">Block B</option></select></div>
             <div><label for="report-priority">Priority</label><select class="field" id="report-priority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div>
-            <div class="full"><label for="report-description">Description</label><textarea class="field" id="report-description" required maxlength="5000" placeholder="Include the exact location and when you first noticed the problem."></textarea></div>
+            <div class="full"><label for="report-description">Description</label><textarea class="field" id="report-description" rows="4" required maxlength="5000" placeholder="Include the exact location and when you first noticed the problem."></textarea></div>
           </div>
           <div class="form-footer"><button class="btn">Submit report</button><a class="btn light" href="community.html">Cancel</a></div>
         </form>

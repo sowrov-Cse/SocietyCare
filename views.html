@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#bce8ff">
   <title>SocietyCare</title>
   <script src="theme.js?v=theme-switch"></script>
-  <link rel="stylesheet" href="style.css?v=theme-switch">
+  <link rel="stylesheet" href="style.css?v=responsive">
   <script src="navigation.js?v=demo-role" defer></script>
   <style></style>
 </head>
@@ -142,7 +142,7 @@
             <div><label for="report-category">Category</label><select class="field" id="report-category" name="category_id" required><option value="">Choose category</option>{{CATEGORIES}}</select></div>
             <div><label for="report-location">Location</label><select class="field" id="report-location" name="location_id" required><option value="">Choose location</option>{{LOCATIONS}}</select></div>
             <div><label for="report-priority">Priority</label><select class="field" id="report-priority" name="priority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option><option value="URGENT">Urgent</option></select></div>
-            <div class="full"><label for="report-description">Description</label><textarea class="field" id="report-description" name="description" required maxlength="5000" placeholder="Include the exact location and when you first noticed the problem."></textarea></div>
+            <div class="full"><label for="report-description">Description</label><textarea class="field" id="report-description" name="description" rows="4" required maxlength="5000" placeholder="Include the exact location and when you first noticed the problem."></textarea></div>
           </div>
           <div class="form-footer"><button class="btn">Submit report</button><a class="btn light" href="index.php">Cancel</a></div>
         </form>
@@ -171,16 +171,34 @@
     <section class="panel admin-list">
       <h2 id="queue-title">Maintenance queue</h2>
       <div class="table-window" role="region" aria-labelledby="queue-title" tabindex="0">
-        <table class="admin-table" aria-labelledby="queue-title">
-          <thead><tr><th scope="col">Issue</th><th scope="col">Location</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Worker / deadline</th><th scope="col">Action</th></tr></thead>
-          <tbody>{{ADMIN_ROWS}}</tbody>
+        <table class="admin-table" aria-labelledby="queue-title" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Issue</th>
+              <th role="columnheader" scope="col">Location</th>
+              <th role="columnheader" scope="col">Priority</th>
+              <th role="columnheader" scope="col">Status</th>
+              <th role="columnheader" scope="col">Worker / deadline</th>
+              <th role="columnheader" scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">{{ADMIN_ROWS}}</tbody>
         </table>
       </div>
     </section>
     <p class="admin-help">The original reporter verifies completed repairs from the issue page.</p>
   </template>
-  <template data-name="admin_row"><tr><td><b>{{TITLE}}</b><small>{{TRACKING}}</small></td><td>{{LOCATION}}</td><td>{{PRIORITY}}</td><td><span class="badge {{STATUS}}">{{STATUS_LABEL}}</span><small>{{FLAG}}</small></td><td>{{WORKER}}<small>{{DUE}}</small></td><td><a href="index.php?issue={{ID}}">Open issue</a></td></tr></template>
-  <template data-name="admin_empty"><tr><td colspan="6">No open maintenance issues.</td></tr></template>
+  <template data-name="admin_row">
+    <tr role="row">
+      <td class="admin-issue" role="cell"><b>{{TITLE}}</b><small>{{TRACKING}}</small></td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Location</span>{{LOCATION}}</td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Priority</span>{{PRIORITY}}</td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Status</span><span class="badge {{STATUS}}">{{STATUS_LABEL}}</span><small>{{FLAG}}</small></td>
+      <td role="cell"><span class="admin-cell-label" aria-hidden="true">Worker / deadline</span>{{WORKER}}<small>{{DUE}}</small></td>
+      <td class="admin-action" role="cell"><a href="index.php?issue={{ID}}">Open issue</a></td>
+    </tr>
+  </template>
+  <template data-name="admin_empty"><tr role="row"><td class="admin-empty" role="cell" colspan="6">No open maintenance issues.</td></tr></template>
   <template data-name="assignment_info"><br><b>Assigned to:</b> {{WORKER}} · Due {{DUE}}</template>
   <template data-name="no_comments"><p class="muted">No comments yet.</p></template>
   <template data-name="no_actions"><p class="muted">No actions available right now.</p></template>

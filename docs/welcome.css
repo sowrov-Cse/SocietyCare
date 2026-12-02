@@ -323,6 +323,28 @@
     }
 }
 
+@media (max-width: 460px) {
+    .welcome-actions .btn {
+        flex: 1 1 11rem;
+    }
+
+    .welcome-preview {
+        min-height: 320px;
+    }
+
+    .preview-device {
+        width: min(14rem, 72%);
+    }
+
+    .preview-device-body {
+        padding-bottom: 30px;
+    }
+
+    .preview-update {
+        bottom: 16px;
+    }
+}
+
 @media (max-width: 380px) {
     .welcome-copy h1 {
         font-size: 2.3rem;

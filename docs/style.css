@@ -170,7 +170,7 @@ small, .muted, .subtitle { color: var(--muted); }
     color: var(--primary-text);
 }
 .auth-theme-switch { margin: 0 0 12px auto; }
-.page-content { display: grid; gap: 24px; width: min(100%, 84rem); padding: clamp(16px, 3vw, 32px); margin-inline: auto; }
+.page-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; width: min(100%, 84rem); padding: clamp(16px, 3vw, 32px); margin-inline: auto; }
 .page-heading, .panel-heading, .detail-head, .modal-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .page-heading p, .panel-heading p { margin-top: 4px; color: var(--muted); }
 .heading-actions, .table-actions, .form-footer, .report-form-actions, .modal-actions, .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
@@ -194,6 +194,7 @@ th, td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: to
 th { color: var(--muted); background: var(--bg); font-size: .8rem; font-weight: 700; }
 td { font-size: .92rem; overflow-wrap: anywhere; }
 td small { display: block; }
+.admin-cell-label { display: none; }
 td small, .issue-body small { margin-top: 3px; }
 .issue-title, .issue-body { min-width: 0; }
 .issue-title small, .issue-body small { font-size: .82rem; }
@@ -349,10 +350,66 @@ fieldset[disabled] :is(button, input, select, textarea) { cursor: not-allowed; }
     .workspace-menu.is-collapsible:not(.is-open) { display: none; }
     .workspace-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .workspace-account { padding: 8px 10px 0; border-inline-start: 0; border-top: 1px solid var(--chrome-line); }
+    .workspace-nav .nav-link { min-height: 44px; }
+
+    .admin-table { display: block; }
+    .admin-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .admin-table tbody { display: grid; gap: 12px; }
+    .admin-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+    }
+    .admin-table td { padding: 0; border: 0; }
+    .admin-table .admin-issue,
+    .admin-table .admin-action,
+    .admin-table .admin-empty { grid-column: 1 / -1; }
+    .admin-table .admin-issue {
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+    }
+    .admin-cell-label {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--muted);
+        font-size: .82rem;
+        font-weight: 700;
+    }
+
+    .detail-nav,
+    .issue-panel .filters.preview-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .detail-nav a,
+    .issue-panel .filters.preview-links a,
+    .admin-action a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: var(--accent-soft);
+        overflow-wrap: anywhere;
+    }
+    .admin-action { margin-top: 4px; }
+    .admin-action a { justify-content: center; font-weight: 700; }
 }
 @media (max-width: 460px) {
     .form-row, .form-grid, .report-form-details, .form-line { grid-template-columns: minmax(0, 1fr); }
     .table-actions > * { flex: 1 1 100%; }
+    .form-footer .btn { flex: 1 1 8rem; }
     .issue { grid-template-columns: minmax(0, 1fr); justify-items: start; }
     .panel, .stat-card, .card { padding: 12px; }
 }
